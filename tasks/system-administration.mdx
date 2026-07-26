@@ -1,5 +1,5 @@
 ---
-title: "System Administration: Manage Users, Updates, and Performance"
+title: "System Administration: Users, Updates, and Performance"
 sidebarTitle: "System Admin"
 description: "A practical guide to system administration tasks — managing user accounts, applying updates, monitoring performance, and scheduling maintenance."
 ---
@@ -208,7 +208,7 @@ watch -n 2 'df -h'
   | Metric | Warning threshold | What to investigate |
   |--------|-------------------|---------------------|
   | CPU usage | Sustained > 90% | Runaway process, under-powered hardware |
-  | Memory | < 10% free | Memory leak, insufficient RAM |
+  | Memory | Under 10% free | Memory leak, insufficient RAM |
   | Disk space | > 85% full | Large logs, temp files, old backups |
   | Disk I/O wait | > 20% | Slow disk, heavy read/write process |
   | Load average | > 2× CPU cores | Too many concurrent processes |
