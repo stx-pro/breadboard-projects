@@ -1,0 +1,318 @@
+---
+title: "System Administration: Manage Users, Updates, and Performance"
+sidebarTitle: "System Admin"
+description: "A practical guide to system administration tasks — managing user accounts, applying updates, monitoring performance, and scheduling maintenance."
+---
+
+System administration covers the day-to-day tasks that keep a computer or server running reliably: creating user accounts, applying security patches, watching resource usage, and automating routine maintenance. Whether you manage a single workstation or a fleet of servers, building consistent habits around these tasks prevents the kind of slow, compounding problems that are painful to debug later. This guide walks you through the most common sysadmin responsibilities on Windows, macOS, and Linux.
+
+<Warning>
+  Many of the commands in this guide require administrator or root-level access. Mistakes made with elevated privileges — such as deleting the wrong user or misconfiguring a service — can be difficult or impossible to reverse. Always verify your commands before running them, and prefer making changes in a test environment first when possible.
+</Warning>
+
+## Managing User Accounts
+
+<Steps>
+  <Step title="Add a new user">
+    <CodeGroup>
+      ```powershell Windows (PowerShell)
+      # Create a local user account
+      New-LocalUser -Name "alice" -Password (ConvertTo-SecureString "P@ssw0rd!" -AsPlainText -Force) `
+        -FullName "Alice Smith" -Description "Developer account"
+
+      # Add the user to the local Administrators group
+      Add-LocalGroupMember -Group "Administrators" -Member "alice"
+      ```
+
+      ```bash macOS
+      # Create a new user (requires admin)
+      sudo dscl . -create /Users/alice
+      sudo dscl . -create /Users/alice UserShell /bin/zsh
+      sudo dscl . -create /Users/alice RealName "Alice Smith"
+      sudo dscl . -create /Users/alice UniqueID 510
+      sudo dscl . -create /Users/alice PrimaryGroupID 20
+      sudo dscl . -create /Users/alice NFSHomeDirectory /Users/alice
+      sudo dscl . -passwd /Users/alice "P@ssw0rd!"
+      sudo createhomedir -c -u alice
+      ```
+
+      ```bash Linux
+      # Create a user with a home directory and default shell
+      sudo useradd -m -s /bin/bash alice
+
+      # Set the user's password
+      sudo passwd alice
+
+      # Add the user to the sudo group (Debian/Ubuntu)
+      sudo usermod -aG sudo alice
+
+      # Add the user to the wheel group (RHEL/CentOS/Fedora)
+      sudo usermod -aG wheel alice
+      ```
+    </CodeGroup>
+  </Step>
+
+  <Step title="Remove a user">
+    <CodeGroup>
+      ```powershell Windows (PowerShell)
+      # Remove a local user account
+      Remove-LocalUser -Name "alice"
+      ```
+
+      ```bash macOS
+      # Delete the user account and home directory
+      sudo dscl . -delete /Users/alice
+      sudo rm -rf /Users/alice
+      ```
+
+      ```bash Linux
+      # Remove the user and their home directory
+      sudo userdel -r alice
+      ```
+    </CodeGroup>
+  </Step>
+
+  <Step title="List existing users">
+    <CodeGroup>
+      ```powershell Windows (PowerShell)
+      Get-LocalUser
+      ```
+
+      ```bash macOS
+      dscl . -list /Users | grep -v "^_"
+      ```
+
+      ```bash Linux
+      # List all human users (UID >= 1000)
+      awk -F: '$3 >= 1000 {print $1, $3}' /etc/passwd
+      ```
+    </CodeGroup>
+  </Step>
+</Steps>
+
+## Applying System Updates
+
+Keeping your system updated is the single most impactful security practice you can adopt. Patches close known vulnerabilities, fix bugs, and often improve performance.
+
+<Steps>
+  <Step title="Update Windows">
+    1. Open **Settings** → **Windows Update** → **Check for updates**.
+    2. Install all available updates and restart when prompted.
+    3. For servers, use PowerShell:
+
+    ```powershell
+    # Install the PSWindowsUpdate module (once)
+    Install-Module PSWindowsUpdate -Force
+
+    # Check for and install all updates
+    Get-WindowsUpdate -AcceptAll -Install -AutoReboot
+    ```
+  </Step>
+
+  <Step title="Update macOS">
+    1. Open **System Settings** → **General** → **Software Update**.
+    2. Click **Update Now** for available updates.
+
+    Or use the terminal:
+
+    ```bash
+    # List available updates
+    softwareupdate --list
+
+    # Install all available updates
+    sudo softwareupdate --install --all
+    ```
+  </Step>
+
+  <Step title="Update Linux">
+    <CodeGroup>
+      ```bash Debian / Ubuntu
+      sudo apt update          # Refresh the package index
+      sudo apt upgrade -y      # Install available upgrades
+      sudo apt autoremove -y   # Remove unused dependencies
+      ```
+
+      ```bash RHEL / CentOS / Fedora
+      sudo dnf update -y       # Update all packages
+      sudo dnf autoremove -y   # Remove orphaned packages
+      ```
+
+      ```bash Arch Linux
+      sudo pacman -Syu         # Sync and upgrade all packages
+      ```
+    </CodeGroup>
+  </Step>
+</Steps>
+
+<Note>
+  Schedule regular updates — at least monthly for workstations and weekly for internet-facing servers. Enable automatic security updates where your policy allows to reduce the window between patch release and deployment.
+</Note>
+
+## Monitoring System Performance
+
+Understanding what your system is doing right now helps you catch runaway processes, identify bottlenecks, and plan capacity before problems occur.
+
+<CardGroup cols={2}>
+  <Card title="Windows: Task Manager" icon="windows">
+    Press **Ctrl + Shift + Esc** to open Task Manager. Switch to the **Performance** tab for CPU, memory, disk, and network graphs. The **Processes** tab shows per-process resource usage — click a column header to sort by the highest consumer.
+
+    For a richer view, open **Resource Monitor** (search in Start) or use PowerShell:
+
+    ```powershell
+    # Top 10 processes by CPU usage
+    Get-Process | Sort-Object CPU -Descending | Select-Object -First 10 Name, CPU, WorkingSet
+    ```
+  </Card>
+
+  <Card title="macOS: Activity Monitor" icon="apple">
+    Open **Activity Monitor** from Applications → Utilities, or search with Spotlight (**Cmd + Space**). The **CPU**, **Memory**, **Energy**, **Disk**, and **Network** tabs give a complete picture of resource usage.
+
+    From the terminal:
+
+    ```bash
+    # Live process view
+    top
+
+    # Show memory pressure
+    vm_stat
+    ```
+  </Card>
+</CardGroup>
+
+**Linux command-line monitoring tools:**
+
+```bash
+# Interactive process viewer (install if needed: apt install htop)
+htop
+
+# Snapshot of current processes
+top
+
+# Disk I/O statistics (install: apt install sysstat)
+iostat -x 2 5      # 5 reports, 2-second intervals
+
+# Memory usage summary
+free -h
+
+# Disk space per filesystem
+df -h
+
+# Network interface statistics
+ifstat            # or: ip -s link
+
+# Watch any command update in real time
+watch -n 2 'df -h'
+```
+
+<Accordion title="Key metrics to watch">
+  | Metric | Warning threshold | What to investigate |
+  |--------|-------------------|---------------------|
+  | CPU usage | Sustained > 90% | Runaway process, under-powered hardware |
+  | Memory | < 10% free | Memory leak, insufficient RAM |
+  | Disk space | > 85% full | Large logs, temp files, old backups |
+  | Disk I/O wait | > 20% | Slow disk, heavy read/write process |
+  | Load average | > 2× CPU cores | Too many concurrent processes |
+</Accordion>
+
+## Startup Programs and Services
+
+Startup items and background services affect boot time, resource usage, and security. Periodically review them and disable anything you don't recognise or need.
+
+<CodeGroup>
+  ```powershell Windows (PowerShell)
+  # List startup programs
+  Get-CimInstance Win32_StartupCommand | Select-Object Name, Command, Location
+
+  # Disable a scheduled startup task
+  Disable-ScheduledTask -TaskName "MyCorporateTool"
+
+  # List all services
+  Get-Service | Sort-Object Status
+
+  # Stop and disable a service
+  Stop-Service -Name "Fax"
+  Set-Service  -Name "Fax" -StartupType Disabled
+  ```
+
+  ```bash macOS
+  # List launch agents for the current user
+  launchctl list
+
+  # Disable a login item via the GUI:
+  # System Settings → General → Login Items
+
+  # Unload a launch agent (until next login)
+  launchctl unload ~/Library/LaunchAgents/com.example.tool.plist
+
+  # Permanently disable it
+  launchctl disable gui/$(id -u)/com.example.tool
+  ```
+
+  ```bash Linux (systemd)
+  # List all enabled services
+  systemctl list-unit-files --type=service --state=enabled
+
+  # Stop a service
+  sudo systemctl stop nginx
+
+  # Disable a service from starting at boot
+  sudo systemctl disable nginx
+
+  # Check the status of a service
+  sudo systemctl status nginx
+  ```
+</CodeGroup>
+
+On **Windows**, you can also open **Task Manager** → **Startup apps** tab to enable or disable startup programs without touching the registry.
+
+## Scheduled Tasks and Automation
+
+Automating repetitive tasks reduces human error and ensures maintenance runs even when you forget.
+
+**Windows — Task Scheduler:**
+
+```powershell
+# Create a daily backup task that runs at 2:00 AM
+$action  = New-ScheduledTaskAction -Execute "PowerShell.exe" `
+             -Argument "-File C:\Scripts\backup.ps1"
+$trigger = New-ScheduledTaskTrigger -Daily -At "02:00AM"
+Register-ScheduledTask -TaskName "DailyBackup" `
+  -Action $action -Trigger $trigger -RunLevel Highest
+
+# List all scheduled tasks
+Get-ScheduledTask | Where-Object { $_.State -ne "Disabled" }
+
+# Run a task immediately
+Start-ScheduledTask -TaskName "DailyBackup"
+```
+
+You can also manage tasks visually via the **Task Scheduler** app (search in Start).
+
+**Linux & macOS — cron:**
+
+```bash
+# Edit your personal crontab
+crontab -e
+
+# Crontab format:
+# ┌ minute  (0-59)
+# │ ┌ hour  (0-23)
+# │ │ ┌ day of month (1-31)
+# │ │ │ ┌ month (1-12)
+# │ │ │ │ ┌ day of week (0-6, Sun=0)
+# │ │ │ │ │
+# * * * * *  command
+
+# Run a backup script every day at 2:00 AM
+0 2 * * * /home/alice/scripts/backup.sh
+
+# Clear temp files every Sunday at midnight
+0 0 * * 0 find /tmp -type f -mtime +7 -delete
+
+# List current cron jobs
+crontab -l
+```
+
+<Tip>
+  For more complex automation workflows on Linux, consider **systemd timers** as a modern alternative to cron — they offer better logging, dependency management, and integration with `journalctl` for debugging.
+</Tip>

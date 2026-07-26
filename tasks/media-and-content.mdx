@@ -1,0 +1,294 @@
+---
+title: "Media and Content: Edit, Convert, and Organize Files"
+sidebarTitle: "Media & Content"
+description: "Guides for handling media and content files — converting video and image formats, organizing photo libraries, audio editing basics, and file metadata."
+---
+
+Media files — photos, videos, and audio — make up a growing share of storage on most personal and professional systems. Understanding the formats, codecs, and tools available helps you choose the right format for each use case, keep file sizes manageable, and find assets when you need them. This guide covers the essentials of working with image, video, and audio files, along with practical strategies for organizing large media libraries and managing file metadata.
+
+<Tip>
+  Always keep a copy of your original, unedited media files before making any edits, conversions, or compressions. Lossy formats like JPEG and MP3 discard data permanently, and re-compressing an already-compressed file degrades quality further.
+</Tip>
+
+## Image Files
+
+### Common Image Formats
+
+<Accordion title="Format comparison">
+  | Format | Compression | Transparency | Best for |
+  |--------|-------------|--------------|----------|
+  | JPEG / JPG | Lossy | No | Photos, web images where file size matters |
+  | PNG | Lossless | Yes (alpha) | Screenshots, logos, images needing transparency |
+  | WebP | Lossy or lossless | Yes | Web delivery — smaller than JPEG/PNG at similar quality |
+  | SVG | N/A (vector) | Yes | Logos, icons, illustrations that must scale infinitely |
+  | GIF | Lossless (8-bit) | Yes (1-bit) | Short animations; use WebP or MP4 instead when possible |
+  | TIFF | Lossless | Yes | Print, archival, professional publishing workflows |
+  | RAW | Lossless (unprocessed) | No | Camera originals; maximum editing latitude |
+</Accordion>
+
+**Choosing a format:**
+
+- Use **JPEG** for photos destined for the web or email where file size is a priority.
+- Use **PNG** when you need a transparent background or pixel-perfect screenshots.
+- Use **WebP** for web images when you control the serving environment (supported in all modern browsers).
+- Use **SVG** for logos and icons that need to look sharp at every size.
+- Keep **RAW** originals from your camera and export to JPEG/TIFF for delivery.
+
+### Basic Editing Tools
+
+<CardGroup cols={2}>
+  <Card title="Built-in Tools" icon="paintbrush">
+    - **Windows:** Paint (basic), Photos app (crop, rotate, filters), Snipping Tool (screenshots)
+    - **macOS:** Preview — surprisingly powerful for cropping, resizing, format conversion, PDF annotation
+  </Card>
+
+  <Card title="Professional Tools" icon="image">
+    - **GIMP** — Free, open-source, cross-platform; close feature parity with Photoshop
+    - **Adobe Photoshop** — Industry standard for raster editing
+    - **Affinity Photo** — One-time purchase Photoshop alternative
+    - **Canva** — Browser-based design tool for non-designers
+  </Card>
+</CardGroup>
+
+**Batch resize images from the command line:**
+
+```bash
+# Resize all JPEGs in a folder to max 1920px wide (requires ImageMagick)
+mogrify -resize 1920x> *.jpg
+
+# Convert PNG to WebP using cwebp
+cwebp -q 85 input.png -o output.webp
+
+# Batch convert all PNGs to WebP (requires cwebp)
+for f in *.png; do cwebp -q 85 "$f" -o "${f%.png}.webp"; done
+
+# Resize and convert using ImageMagick
+convert input.png -resize 800x600 output.jpg
+```
+
+## Video Files
+
+### Formats and Codecs
+
+Understanding the difference between a **container** and a **codec** prevents a lot of confusion:
+
+- A **container** (MP4, MKV, MOV, AVI) is the wrapper that holds video, audio, and subtitle streams.
+- A **codec** (H.264, H.265/HEVC, AV1, VP9) is the algorithm used to compress the video data inside the container.
+
+<Accordion title="Common video formats">
+  | Format | Container | Common codecs | Best for |
+  |--------|-----------|---------------|----------|
+  | MP4 (.mp4) | MPEG-4 | H.264, H.265 | Web, streaming, universal compatibility |
+  | MOV (.mov) | QuickTime | H.264, ProRes | macOS, professional video editing |
+  | MKV (.mkv) | Matroska | H.264, H.265, AV1 | High-quality archival, subtitles |
+  | AVI (.avi) | AVI | DivX, Xvid | Legacy Windows; avoid for new projects |
+  | WebM (.webm) | WebM | VP9, AV1 | Web embedding (open, royalty-free) |
+</Accordion>
+
+**Codec tradeoffs:**
+
+- **H.264 (AVC):** Best compatibility across all devices and browsers; moderate file size.
+- **H.265 (HEVC):** ~50% smaller files than H.264 at the same quality; requires newer hardware/software for playback.
+- **AV1:** Open-source, royalty-free, excellent compression; encoding is slow but improving.
+
+### Converting Video with FFmpeg
+
+**FFmpeg** is the most powerful free video processing tool available. Install it from [ffmpeg.org](https://ffmpeg.org/download.html) or via a package manager.
+
+```bash
+# Install FFmpeg
+# macOS (Homebrew)
+brew install ffmpeg
+
+# Ubuntu / Debian
+sudo apt install ffmpeg
+
+# Windows (Chocolatey)
+choco install ffmpeg
+```
+
+**Common FFmpeg commands:**
+
+```bash
+# Convert MOV to MP4 using H.264 (CRF 23 is a good balance of quality/size)
+ffmpeg -i input.mov -c:v libx264 -crf 23 output.mp4
+
+# Convert with H.265 for smaller file sizes (CRF 28 recommended)
+ffmpeg -i input.mov -c:v libx265 -crf 28 output.mp4
+
+# Copy streams without re-encoding (fast; use when container change is enough)
+ffmpeg -i input.mkv -c copy output.mp4
+
+# Resize video to 1280x720
+ffmpeg -i input.mp4 -vf scale=1280:720 output.mp4
+
+# Extract audio from a video
+ffmpeg -i input.mp4 -vn -c:a libmp3lame -q:a 2 audio.mp3
+
+# Trim a clip (from 0:00:30 to 0:01:15 = 45 seconds)
+ffmpeg -i input.mp4 -ss 00:00:30 -to 00:01:15 -c copy clip.mp4
+
+# Create a GIF from a short video clip
+ffmpeg -i input.mp4 -vf "fps=15,scale=640:-1" -loop 0 output.gif
+```
+
+<Note>
+  The CRF (Constant Rate Factor) value controls quality vs. file size. Lower values mean higher quality and larger files. For H.264, **18–28** is the practical range; 23 is the default. For H.265, **24–30** is typical.
+</Note>
+
+**GUI tools for video conversion:**
+
+- **HandBrake** — Free, open-source, cross-platform; excellent preset-based encoding
+- **VLC** — Also converts video (Media → Convert/Save) in addition to playback
+- **DaVinci Resolve** — Professional video editor with free tier; great for color grading
+
+## Audio Files
+
+### Common Audio Formats
+
+<Accordion title="Lossless vs. lossy audio">
+  **Lossless formats** preserve every bit of the original recording:
+  - **WAV** — Uncompressed; large files; the standard for recording and editing
+  - **FLAC** — Compressed losslessly; ~50% smaller than WAV; ideal for archiving
+  - **AIFF** — Apple's lossless format; common in macOS/iOS workflows
+
+  **Lossy formats** discard inaudible-to-most-people data for smaller files:
+  - **MP3** — Universal compatibility; 128–320 kbps; fine for casual listening
+  - **AAC** — Better quality than MP3 at the same bitrate; used by Apple devices and iTunes
+  - **OGG Vorbis** — Open-source; comparable to AAC; common in games and Linux environments
+  - **Opus** — Excellent for voice and streaming at very low bitrates
+
+  **Rule of thumb:** Record and edit in lossless (WAV/FLAC), then export to lossy (MP3/AAC) for distribution.
+</Accordion>
+
+**Convert audio with FFmpeg:**
+
+```bash
+# WAV to MP3 (192 kbps)
+ffmpeg -i recording.wav -c:a libmp3lame -b:a 192k output.mp3
+
+# MP3 to FLAC (lossless copy of the lossy original)
+ffmpeg -i music.mp3 -c:a flac output.flac
+
+# WAV to AAC
+ffmpeg -i recording.wav -c:a aac -b:a 256k output.m4a
+
+# Normalize audio volume
+ffmpeg -i input.mp3 -filter:a loudnorm output.mp3
+```
+
+**Audio editing tools:**
+
+- **Audacity** — Free, open-source, cross-platform; great for trimming, noise reduction, and basic mastering
+- **GarageBand** (macOS/iOS) — Free; excellent for music creation and podcast production
+- **Adobe Audition** — Professional, subscription-based; tight integration with Premiere Pro
+- **Reaper** — Low-cost, highly configurable DAW; popular with podcasters and musicians
+
+## Organizing Media Libraries
+
+A well-organized media library saves hours of searching and prevents accidental duplication.
+
+**Recommended folder structure:**
+
+```
+~/Media/
+  photos/
+    2024/
+      2024-06/
+        2024-06-15-london-trip/
+      2024-07/
+  videos/
+    raw/           ← camera originals, never edit here
+    projects/
+    exports/
+  audio/
+    recordings/
+    music/
+    podcasts/
+  archive/         ← finished projects; rarely accessed
+```
+
+**Naming conventions:**
+
+- Use `YYYY-MM-DD` prefix for chronological sorting: `2024-06-15-graduation-ceremony.mp4`
+- Describe the content, not your feelings about it: `interview-jane-smith.wav` not `great-audio-FINAL.wav`
+- Avoid spaces in filenames — use hyphens instead for cross-platform compatibility
+
+**Finding and removing duplicate media:**
+
+```bash
+# Find duplicate files by checksum (Linux/macOS)
+# Install fdupes: apt install fdupes / brew install fdupes
+fdupes -r ~/Media/photos/
+
+# Delete duplicates interactively
+fdupes -r -d ~/Media/photos/
+
+# Find duplicate files by size first (quick pre-filter)
+find ~/Media -type f -name "*.jpg" | sort | uniq -d
+```
+
+**GUI tools for media organization:**
+
+- **digiKam** — Open-source photo manager with face recognition, geotagging, and batch operations
+- **Lightroom Classic** — Industry-standard photo library management with non-destructive editing
+- **Photos** (macOS/iOS) — Integrated with iCloud for automatic sync and organization
+
+## File Metadata
+
+Every media file carries invisible metadata — structured information embedded in the file itself. Understanding metadata lets you search, sort, and organize files without relying solely on filenames.
+
+**Photo metadata — EXIF:**
+
+EXIF (Exchangeable Image File Format) data is embedded by your camera or phone and includes:
+- Camera make and model
+- Capture date and time
+- GPS coordinates
+- Aperture, shutter speed, ISO
+- Lens focal length
+
+```bash
+# View EXIF data with ExifTool (install: apt install libimage-exiftool-perl / brew install exiftool)
+exiftool photo.jpg
+
+# View only the GPS coordinates
+exiftool -GPSLatitude -GPSLongitude photo.jpg
+
+# Strip all metadata (useful before sharing publicly)
+exiftool -all= photo.jpg
+
+# Rename files based on their EXIF capture date
+exiftool '-FileName<DateTimeOriginal' -d "%Y-%m-%d_%H%M%S.%%e" *.jpg
+```
+
+**Audio metadata — ID3 tags:**
+
+ID3 tags store track information in MP3 files: title, artist, album, track number, cover art, and genre.
+
+```bash
+# View ID3 tags with ExifTool
+exiftool track.mp3
+
+# Edit tags with id3v2
+id3v2 --artist "Alice Smith" --album "Debut EP" --track 1 track.mp3
+
+# View tags on macOS with afinfo
+afinfo track.mp3
+```
+
+**Video metadata:**
+
+```bash
+# Inspect all streams and metadata in a video
+ffprobe -v quiet -print_format json -show_format -show_streams input.mp4
+
+# Extract just the format/duration/bitrate
+ffprobe -v quiet -print_format json -show_format input.mp4 | python3 -m json.tool
+
+# Remove metadata from a video file
+ffmpeg -i input.mp4 -map_metadata -1 -c copy output_clean.mp4
+```
+
+<Note>
+  Be mindful of privacy when sharing photos. Smartphone photos embed GPS coordinates by default. Use `exiftool -all= photo.jpg` to strip metadata before uploading images to public websites or sharing them with people you do not know.
+</Note>

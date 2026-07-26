@@ -1,0 +1,175 @@
+---
+title: "Data Storage Glossary: Drives, RAID, Backups, and Cloud"
+sidebarTitle: "Data Storage"
+description: "Complete data storage terminology — file systems, RAID levels, backup strategies, NAS, SAN, object storage, and cloud storage concepts explained."
+---
+
+Data storage is the foundation of every computing system — from the SSD in your laptop to petabyte-scale cloud infrastructure serving millions of users. Understanding storage terminology helps you choose the right hardware, design resilient backup strategies, and navigate cloud storage options with confidence. This glossary walks you through the essential vocabulary, from physical media and file systems all the way to RAID configurations, recovery objectives, and modern cloud storage architectures.
+
+## Storage Media
+
+<AccordionGroup>
+  <Accordion title="HDD — Hard Disk Drive">
+    An HDD stores data on spinning magnetic platters read and written by a mechanical arm. HDDs offer large capacities at a low cost per gigabyte, making them popular for bulk storage and archival use. Their moving parts make them slower than SSDs and more vulnerable to physical shock.
+  </Accordion>
+
+  <Accordion title="SSD — Solid State Drive">
+    An SSD stores data on flash memory chips with no moving parts, delivering significantly faster read and write speeds than HDDs. SSDs are the standard choice for operating system drives and performance-critical workloads. They cost more per gigabyte but dramatically reduce load times and improve overall system responsiveness.
+  </Accordion>
+
+  <Accordion title="NVMe — Non-Volatile Memory Express">
+    NVMe is a high-speed interface protocol designed specifically for SSDs, connecting directly to the CPU via PCIe lanes rather than through the slower SATA bus. NVMe drives can reach sequential read speeds of 3,000–7,000 MB/s, compared to around 550 MB/s for SATA SSDs. They're the go-to choice for gaming, video editing, and any workload that demands maximum storage throughput.
+  </Accordion>
+
+  <Accordion title="Flash Storage">
+    Flash storage is a type of non-volatile memory that retains data without power. NAND flash is the underlying technology in SSDs, USB drives, and memory cards. Enterprise flash arrays use flash storage to deliver high IOPS (input/output operations per second) for demanding database and virtualization workloads.
+  </Accordion>
+
+  <Accordion title="Tape Storage">
+    Tape storage uses magnetic tape cartridges to hold large volumes of data at extremely low cost per terabyte. While slow to access due to the sequential nature of tape, it remains the most economical medium for long-term archival storage. Large organizations and cloud providers use tape for cold backups and compliance archives.
+  </Accordion>
+
+  <Accordion title="Optical Media">
+    Optical media — including CDs, DVDs, and Blu-ray discs — stores data using laser-etched pits on a reflective surface. While largely replaced for everyday use, M-DISC Blu-ray variants offer archival-grade longevity of up to 1,000 years under proper storage conditions. Optical media is occasionally used for legal records, government archives, and offline air-gapped backups.
+  </Accordion>
+</AccordionGroup>
+
+## File Systems
+
+<AccordionGroup>
+  <Accordion title="File System">
+    A file system is the method an operating system uses to organize, store, and retrieve data on a storage device. It defines how files are named, structured, and where they physically live on disk. Choosing the right file system matters for compatibility, performance, maximum file sizes, and journaling support.
+  </Accordion>
+
+  <Accordion title="FAT32">
+    FAT32 (File Allocation Table 32) is an older file system with near-universal compatibility across Windows, macOS, and Linux. Its main limitation is a 4 GB maximum file size, which rules it out for large video files or disk images. FAT32 is still common on USB drives and memory cards due to its broad cross-platform support.
+  </Accordion>
+
+  <Accordion title="NTFS — New Technology File System">
+    NTFS is the default file system for Windows, supporting large files, file permissions, encryption, compression, and journaling for crash recovery. It handles drives up to 256 TB and files with no practical size limit. macOS can read NTFS drives natively but requires third-party software to write to them.
+  </Accordion>
+
+  <Accordion title="ext4">
+    ext4 is the most widely used file system on Linux systems, offering journaling, large file support (up to 16 TB), and solid performance for everyday workloads. It is the default file system for most Linux distributions including Ubuntu and Debian. ext4 is well-tested, stable, and a safe choice for Linux servers and desktops.
+  </Accordion>
+
+  <Accordion title="APFS — Apple File System">
+    APFS is Apple's modern file system, introduced in 2017 and used on macOS, iOS, iPadOS, and watchOS. It is optimized for flash and SSD storage, offering native encryption, space sharing between volumes, and near-instant snapshots. APFS replaced the aging HFS+ and is required on all modern Apple devices.
+  </Accordion>
+
+  <Accordion title="exFAT">
+    exFAT (Extended File Allocation Table) is a lightweight file system designed for flash storage that removes FAT32's 4 GB file size limit while maintaining broad cross-platform compatibility. It's the standard format for SDXC cards and USB drives that need to work seamlessly between Windows and macOS. exFAT lacks journaling, so it's less resilient to corruption from sudden power loss.
+  </Accordion>
+
+  <Accordion title="Partition">
+    A partition is a logically divided section of a physical storage drive, treated by the OS as a separate disk. Partitioning lets you install multiple operating systems on one drive, separate system files from user data, or apply different file systems to different sections. Changes to one partition do not directly affect others.
+  </Accordion>
+
+  <Accordion title="Volume">
+    A volume is a storage area with a single file system that the operating system mounts and makes accessible. A volume can correspond to a single partition, an entire drive, or a logical grouping of multiple drives. On macOS with APFS, multiple volumes can share the same pool of storage space, growing and shrinking dynamically.
+  </Accordion>
+
+  <Accordion title="Mount">
+    Mounting is the process of making a storage device or partition accessible to the operating system at a specific location in the file system hierarchy. On Linux and macOS, you mount devices to directories called mount points (e.g., `/mnt/data`). On Windows, drives are typically mounted as drive letters (e.g., `D:`).
+  </Accordion>
+</AccordionGroup>
+
+## RAID & Redundancy
+
+<AccordionGroup>
+  <Accordion title="RAID — Redundant Array of Independent Disks">
+    RAID combines multiple physical drives into a single logical unit to improve performance, redundancy, or both. Different RAID levels use different strategies — striping, mirroring, and parity — to distribute data across drives. RAID protects against drive failure but is not a substitute for backups; it won't save you from accidental deletion, corruption, or site-wide disasters.
+  </Accordion>
+
+  <Accordion title="RAID 0 — Striping">
+    RAID 0 splits data evenly across two or more drives (striping) to maximize read and write performance. There is no redundancy — if any single drive fails, all data in the array is lost. Use RAID 0 only when speed is the priority and the data is either expendable or backed up elsewhere.
+  </Accordion>
+
+  <Accordion title="RAID 1 — Mirroring">
+    RAID 1 writes identical data to two or more drives simultaneously, so each drive is a complete mirror of the other. If one drive fails, the system continues operating using the surviving mirror with no data loss. RAID 1 cuts usable capacity in half but is the simplest way to add drive-failure redundancy.
+  </Accordion>
+
+  <Accordion title="RAID 5 — Striping with Distributed Parity">
+    RAID 5 stripes data and parity information across three or more drives, allowing the array to survive a single drive failure and rebuild lost data from the remaining drives. It offers a good balance of performance, capacity efficiency, and redundancy. Rebuild times can be lengthy on large drives, leaving the array temporarily vulnerable to a second failure.
+  </Accordion>
+
+  <Accordion title="RAID 6 — Striping with Double Parity">
+    RAID 6 extends RAID 5 by storing two independent sets of parity data across the array, meaning it can survive the simultaneous failure of any two drives. This added resilience is valuable for large arrays with high-capacity drives where long rebuild times increase risk. RAID 6 requires a minimum of four drives.
+  </Accordion>
+
+  <Accordion title="RAID 10 — Mirrored Stripes">
+    RAID 10 (also written RAID 1+0) combines mirroring and striping by first mirroring pairs of drives and then striping across those pairs. It delivers excellent read/write performance alongside strong redundancy, tolerating the failure of one drive per mirrored pair. The trade-off is that you need at least four drives and only 50% of the total raw capacity is usable.
+  </Accordion>
+
+  <Accordion title="Hot Spare">
+    A hot spare is a standby drive connected to the RAID controller that sits idle until an active drive fails. When a failure is detected, the controller automatically begins rebuilding the array onto the hot spare without any manual intervention. Hot spares minimize the window of vulnerability between a drive failure and a full rebuild.
+  </Accordion>
+
+  <Accordion title="Parity">
+    Parity is a mathematical technique used in RAID arrays to reconstruct data from a failed drive without storing a full copy. The controller computes a parity value from the data on other drives and stores it across the array; if one drive fails, that parity value is used to recalculate the missing data. Parity-based RAID (RAID 5, RAID 6) is more storage-efficient than pure mirroring but adds computational overhead on writes.
+  </Accordion>
+</AccordionGroup>
+
+## Backup & Recovery
+
+<AccordionGroup>
+  <Accordion title="Backup">
+    A backup is a copy of your data stored separately from the original so you can restore it if the original is lost, corrupted, or deleted. Effective backups are automated, tested regularly, and stored in a different physical or logical location. A backup you haven't verified is a backup you can't fully trust.
+  </Accordion>
+
+  <Accordion title="Full Backup">
+    A full backup copies every selected file and folder in its entirety, producing a complete, self-contained snapshot of your data at a point in time. It's the simplest backup type to restore from because everything is in one place. Full backups consume the most storage space and take the longest to complete, so they're often used as a weekly or monthly baseline.
+  </Accordion>
+
+  <Accordion title="Incremental Backup">
+    An incremental backup captures only the data that has changed since the most recent backup of any type — whether full or incremental. This makes each backup job fast and storage-efficient. Restoring requires the last full backup plus every incremental backup in the chain, so recovery can take longer.
+  </Accordion>
+
+  <Accordion title="Differential Backup">
+    A differential backup captures all changes since the last full backup, growing larger with each run until the next full backup cycle. Restoration only requires the last full backup and the most recent differential, making it faster to recover than a full incremental chain. Differential backups strike a balance between storage usage and recovery speed.
+  </Accordion>
+
+  <Accordion title="3-2-1 Rule">
+    The 3-2-1 backup rule states that you should keep **3** copies of your data, on **2** different storage media, with **1** copy stored offsite. For example: the original data on your workstation, a local NAS backup, and a copy in cloud storage. Following this rule significantly reduces the risk that a single event — fire, flood, ransomware — wipes out all your data at once.
+  </Accordion>
+
+  <Accordion title="RPO — Recovery Point Objective">
+    RPO defines the maximum acceptable age of data you can restore after a disaster — in other words, how much data loss you can tolerate. An RPO of 1 hour means you must back up at least every hour so you never lose more than 60 minutes of data. Setting a tight RPO requires more frequent backups and typically more storage.
+  </Accordion>
+
+  <Accordion title="RTO — Recovery Time Objective">
+    RTO defines the maximum acceptable time to restore your systems and resume normal operations after a failure. An RTO of 4 hours means your business can tolerate up to 4 hours of downtime. Achieving a low RTO often requires investments in replication, standby systems, and tested recovery runbooks.
+  </Accordion>
+</AccordionGroup>
+
+## Cloud & Network Storage
+
+<AccordionGroup>
+  <Accordion title="NAS — Network-Attached Storage">
+    A NAS is a dedicated file storage device connected to your local network, accessible by multiple users and devices simultaneously. It functions like a private cloud drive at home or in the office, offering centralized storage with user access controls. Synology and QNAP are popular NAS brands for home and small-business use.
+  </Accordion>
+
+  <Accordion title="SAN — Storage Area Network">
+    A SAN is a high-speed dedicated network that provides block-level storage to servers, making remote storage appear as locally attached drives. SANs are used in enterprise environments where databases and virtual machines require low-latency, high-throughput storage. Unlike NAS (which operates at the file level), SANs operate at the block level and require more specialized networking equipment.
+  </Accordion>
+
+  <Accordion title="Object Storage">
+    Object storage organizes data as discrete objects — each containing the data itself, metadata, and a unique identifier — rather than a traditional file hierarchy. It scales massively, is highly durable, and is accessed via HTTP APIs rather than a mounted file system. Amazon S3, Google Cloud Storage, and Azure Blob Storage are leading object storage services.
+  </Accordion>
+
+  <Accordion title="Block Storage">
+    Block storage divides data into fixed-size blocks and stores them individually, similar to how a traditional hard drive works. It offers low latency and is the preferred storage type for databases, virtual machine disks, and operating systems. Cloud providers offer block storage as attachable volumes, such as AWS EBS and Google Persistent Disk.
+  </Accordion>
+
+  <Accordion title="File Storage">
+    File storage organizes data in a hierarchical structure of folders and files and is accessed via standard file-sharing protocols such as NFS or SMB. It's familiar to anyone who has used a shared network drive and works well for home directories, content repositories, and collaborative workflows. AWS EFS, Azure Files, and Google Filestore are cloud-managed file storage options.
+  </Accordion>
+
+  <Accordion title="S3-Compatible Storage">
+    S3-compatible storage refers to any object storage service that implements the Amazon S3 API, allowing you to use the same tools and code that work with AWS S3. This compatibility means you can point clients like `rclone`, Cyberduck, or your own SDK code at alternative providers without changing your integration. MinIO, Backblaze B2, and Cloudflare R2 are popular S3-compatible services often used to reduce costs.
+  </Accordion>
+</AccordionGroup>
+
+<Tip>
+  Not sure which storage tier fits your use case? Visit the [Storage Overview](/storage/overview) for curated recommendations across primary, secondary, and archival storage tiers.
+</Tip>

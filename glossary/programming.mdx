@@ -1,0 +1,199 @@
+---
+title: "Programming Glossary: Languages, Tools, and Concepts"
+sidebarTitle: "Programming"
+description: "Beginner-to-advanced programming terms defined — variables, functions, APIs, version control, CI/CD, debugging, data structures, and algorithms."
+---
+
+Programming has its own vocabulary, and learning that vocabulary is one of the fastest ways to accelerate your growth as a developer. Whether you're reading documentation, working through a tutorial, or collaborating with a team, knowing what terms like "recursion," "pull request," or "Big O notation" actually mean gives you a real advantage. This glossary covers the essential programming concepts — from the very basics all the way to APIs, data structures, and professional workflows — explained in plain language for developers at every level.
+
+<Note>
+  Ready to put these concepts into practice? Visit the [Development Workflow Guides](/tasks/development) for step-by-step tutorials on Git, CI/CD pipelines, debugging, and more.
+</Note>
+
+## Core Concepts
+
+<AccordionGroup>
+  <Accordion title="Variable">
+    A variable is a named container that stores a value your program can read and change. Think of it as a labeled box: you give it a name, put a value inside, and reference that name whenever you need the value. Variables make your code flexible and reusable instead of hard-coding the same data in multiple places.
+  </Accordion>
+
+  <Accordion title="Function">
+    A function is a reusable block of code that performs a specific task. You define it once, give it a name, and call it whenever you need that task performed — passing in inputs (parameters) and receiving an output (return value). Functions are the primary tool for keeping code organized, readable, and DRY (Don't Repeat Yourself).
+  </Accordion>
+
+  <Accordion title="Class">
+    A class is a blueprint for creating objects, bundling together related data (attributes) and behavior (methods) into a single reusable template. For example, a `Car` class might define attributes like `color` and `speed`, and methods like `accelerate()` and `brake()`. Classes are the building blocks of object-oriented programming.
+  </Accordion>
+
+  <Accordion title="Object">
+    An object is a specific instance of a class — the actual "thing" created from the blueprint. If `Car` is the class, then `myCar = new Car()` creates an object. Each object has its own set of attribute values while sharing the methods defined in the class.
+  </Accordion>
+
+  <Accordion title="Method">
+    A method is a function that belongs to a class or object. It defines the behavior of that object — what it can do. Calling `myCar.accelerate()` invokes the `accelerate` method on the `myCar` object, encapsulating the logic inside the object where it belongs.
+  </Accordion>
+
+  <Accordion title="Loop">
+    A loop repeats a block of code multiple times — either a set number of iterations (`for` loop) or until a condition is met (`while` loop). Loops are essential for processing lists, iterating over data, and automating repetitive tasks. Be careful to define a clear exit condition; a loop without one runs forever (an infinite loop).
+  </Accordion>
+
+  <Accordion title="Conditional">
+    A conditional (often an `if/else` statement) lets your program make decisions by executing different code depending on whether a condition is true or false. It's the core of program logic: "if the user is logged in, show the dashboard; otherwise, redirect to login." Most programs rely heavily on conditionals to respond to different inputs and states.
+  </Accordion>
+
+  <Accordion title="Recursion">
+    Recursion is when a function calls itself as part of its own execution, solving a problem by breaking it into smaller versions of the same problem. Every recursive function needs a base case — a condition that stops the self-calling — to prevent infinite loops. Classic recursive problems include calculating factorials, traversing tree structures, and implementing search algorithms.
+  </Accordion>
+
+  <Accordion title="Scope">
+    Scope defines where in your code a variable is visible and accessible. A variable declared inside a function has local scope — only that function can use it. A variable declared at the top level has global scope, accessible throughout the entire program. Understanding scope prevents hard-to-find bugs caused by accidentally overwriting or accessing the wrong variable.
+  </Accordion>
+
+  <Accordion title="Abstraction">
+    Abstraction means hiding complex implementation details and exposing only the information or behavior that's relevant to the user. When you call `sendEmail()`, you don't need to know how SMTP works — you just pass the recipient and message. Abstraction reduces complexity, improves readability, and lets teams work on different parts of a system independently.
+  </Accordion>
+</AccordionGroup>
+
+## Languages & Paradigms
+
+<AccordionGroup>
+  <Accordion title="Compiled vs. Interpreted Languages">
+    A compiled language (like C, C++, or Rust) translates your source code into machine code before it runs, producing a standalone executable that typically runs faster. An interpreted language (like Python or Ruby) is translated line by line at runtime by an interpreter, making it easier to iterate quickly but often slower to execute. Some languages (Java, C#) use a hybrid approach, compiling to an intermediate bytecode that a virtual machine interprets.
+  </Accordion>
+
+  <Accordion title="Strongly vs. Weakly Typed Languages">
+    In a strongly typed language (like Python or Java), type rules are enforced strictly — you can't add a number to a string without an explicit conversion. In a weakly typed language (like JavaScript), the runtime will silently coerce types, which can lead to unexpected results. Strong typing catches more bugs at compile time or early in execution; weak typing offers more flexibility but demands more vigilance.
+  </Accordion>
+
+  <Accordion title="Object-Oriented Programming (OOP)">
+    OOP is a programming paradigm that organizes code around objects — instances of classes that bundle data and behavior together. The four core principles of OOP are encapsulation, abstraction, inheritance, and polymorphism. Java, Python, C++, and Ruby are all popular OOP languages, and OOP concepts appear in most modern frameworks.
+  </Accordion>
+
+  <Accordion title="Functional Programming">
+    Functional programming treats computation as the evaluation of mathematical functions, emphasizing immutable data and avoiding side effects. Instead of changing variables in place, you transform data by passing it through functions and composing those functions together. Haskell is a purely functional language; JavaScript, Python, and Scala support functional programming styles alongside others.
+  </Accordion>
+
+  <Accordion title="Procedural Programming">
+    Procedural programming organizes code as a sequence of instructions — procedures or routines — executed in order to produce a result. It's one of the oldest paradigms and is intuitive for straightforward, step-by-step tasks. C and Pascal are classic procedural languages; most modern languages support procedural style as one option among several.
+  </Accordion>
+
+  <Accordion title="Scripting Language">
+    A scripting language is typically interpreted and designed for automating tasks, gluing programs together, or rapid prototyping rather than building large standalone applications. Python, Bash, and PowerShell are common scripting languages used by developers and sysadmins alike. The boundary between scripting languages and general-purpose languages has blurred significantly — Python, for example, is used for everything from automation scripts to machine learning systems.
+  </Accordion>
+</AccordionGroup>
+
+## Tools & Workflows
+
+<AccordionGroup>
+  <Accordion title="IDE — Integrated Development Environment">
+    An IDE is a software application that combines a code editor, debugger, build tools, and other development features into a single interface. Popular IDEs include Visual Studio Code, JetBrains IntelliJ IDEA, and Xcode. A good IDE boosts productivity through features like autocomplete, refactoring tools, and integrated terminal access.
+  </Accordion>
+
+  <Accordion title="Text Editor">
+    A text editor is a lightweight application for writing and editing plain text, including source code. Unlike a full IDE, a text editor has minimal built-in features, though many (like VS Code and Sublime Text) support rich plugin ecosystems. Vim and Neovim remain popular among developers who prefer keyboard-driven, highly customizable editing environments.
+  </Accordion>
+
+  <Accordion title="Debugger">
+    A debugger is a tool that lets you pause program execution, inspect variable values, and step through code line by line to find the source of a bug. Most IDEs include a built-in debugger; languages also have standalone tools like `pdb` for Python and `gdb` for C/C++. Learning to use a debugger effectively is far more efficient than relying solely on `print` statements.
+  </Accordion>
+
+  <Accordion title="Version Control">
+    Version control is a system that records changes to your files over time so you can recall specific versions later, collaborate with others, and safely experiment without losing work. It answers the questions "what changed," "who changed it," and "when." Git is by far the most widely used version control system today.
+  </Accordion>
+
+  <Accordion title="Git">
+    Git is a distributed version control system that tracks changes in your code and lets multiple developers work on the same project without overwriting each other's work. Every developer has a full copy of the project history locally, enabling offline work and fast branching. Git is the backbone of modern software development and integrates with platforms like GitHub, GitLab, and Bitbucket.
+  </Accordion>
+
+  <Accordion title="Repository (Repo)">
+    A repository is a directory where Git tracks all the files, folders, and change history for a project. Remote repositories hosted on platforms like GitHub serve as the central source of truth that the whole team syncs to. A repo can be public (visible to everyone) or private (accessible only to invited collaborators).
+  </Accordion>
+
+  <Accordion title="Branch">
+    A branch is an independent line of development within a repository, allowing you to work on a feature or fix without affecting the main codebase. When your changes are ready, you merge the branch back into the main branch. Branching enables parallel development and safe experimentation — if something breaks, it stays isolated to your branch.
+  </Accordion>
+
+  <Accordion title="Commit">
+    A commit is a snapshot of your changes saved to the repository's history, accompanied by a message describing what you changed and why. Good commit messages are concise but descriptive — future you (and your teammates) will be grateful. Each commit is identified by a unique hash, making it possible to inspect, revert, or cherry-pick specific changes.
+  </Accordion>
+
+  <Accordion title="Pull Request (PR)">
+    A pull request is a proposal to merge changes from one branch into another, typically reviewed and approved by teammates before merging. PRs are the standard mechanism for code review on platforms like GitHub and GitLab — they let others comment on specific lines, request changes, and approve the work. Even solo developers use PRs as a forcing function for reviewing their own code before merging.
+  </Accordion>
+
+  <Accordion title="CI/CD — Continuous Integration / Continuous Delivery">
+    CI/CD is a development practice where code changes are automatically tested (CI) and deployed (CD) every time a developer pushes to the repository. Continuous Integration catches bugs early by running tests on every commit; Continuous Delivery automates the release pipeline so code can go to production quickly and reliably. GitHub Actions, GitLab CI, and CircleCI are popular CI/CD platforms.
+  </Accordion>
+</AccordionGroup>
+
+## Data Structures & Algorithms
+
+<AccordionGroup>
+  <Accordion title="Array">
+    An array is an ordered collection of elements stored in contiguous memory, accessible by a numeric index starting at zero. Arrays offer fast random access — looking up element at index `i` is instant — but inserting or deleting elements in the middle is slow because other elements must shift. They're the simplest and most commonly used data structure.
+  </Accordion>
+
+  <Accordion title="List">
+    In many languages, a list is a dynamic array that automatically resizes as you add or remove elements. Unlike a fixed-size array, you don't need to declare the size upfront. Python's `list` and Java's `ArrayList` are familiar implementations; linked lists store elements in nodes that reference each other, trading fast random access for efficient insertions and deletions.
+  </Accordion>
+
+  <Accordion title="Stack">
+    A stack is a collection that follows Last In, First Out (LIFO) order — the last item you add is the first item you remove, like a stack of plates. You interact with a stack via two operations: `push` (add to the top) and `pop` (remove from the top). Stacks are used internally by programming languages to manage function call history and are useful for undo/redo systems and expression parsing.
+  </Accordion>
+
+  <Accordion title="Queue">
+    A queue is a collection that follows First In, First Out (FIFO) order — the first item added is the first item removed, like a line at a ticket counter. You add to the back (`enqueue`) and remove from the front (`dequeue`). Queues are used in task scheduling, message brokering, and breadth-first graph traversal.
+  </Accordion>
+
+  <Accordion title="Hash Map (Dictionary)">
+    A hash map stores key-value pairs and lets you look up a value by its key in near-constant time. Under the hood, a hash function converts the key into an index in an array. Hash maps (known as dictionaries in Python, objects in JavaScript, and `HashMap` in Java) are one of the most versatile and frequently used data structures in practice.
+  </Accordion>
+
+  <Accordion title="Tree">
+    A tree is a hierarchical data structure made of nodes connected by edges, with a single root node at the top. Each node can have child nodes, forming branches — like an organizational chart or a file system directory. Binary search trees, heaps, and tries are specialized trees used for efficient searching, sorting, and text processing.
+  </Accordion>
+
+  <Accordion title="Graph">
+    A graph is a collection of nodes (vertices) connected by edges, which can be directed (one-way) or undirected (two-way). Graphs model real-world relationships like social networks, road maps, and dependency chains. Common graph algorithms include depth-first search (DFS), breadth-first search (BFS), and Dijkstra's shortest path algorithm.
+  </Accordion>
+
+  <Accordion title="Big O Notation">
+    Big O notation describes how an algorithm's runtime or memory usage scales as the input size grows. `O(1)` means constant time — it doesn't matter how large the input is. `O(n)` means linear time — performance scales directly with input size. `O(n²)` means quadratic time — performance degrades rapidly. Understanding Big O helps you choose algorithms and data structures that remain fast at scale.
+  </Accordion>
+</AccordionGroup>
+
+## Web & APIs
+
+<AccordionGroup>
+  <Accordion title="REST API">
+    A REST (Representational State Transfer) API is a widely adopted architectural style for building web services that communicate over HTTP using standard methods. REST APIs are stateless — each request contains all the information the server needs to process it. Most web and mobile applications interact with backend data through REST APIs.
+  </Accordion>
+
+  <Accordion title="JSON — JavaScript Object Notation">
+    JSON is a lightweight, human-readable text format used to represent structured data as key-value pairs and arrays. It has become the de facto standard for exchanging data between web clients and servers. Most programming languages have built-in support for parsing and generating JSON.
+  </Accordion>
+
+  <Accordion title="XML — Extensible Markup Language">
+    XML is a markup language that encodes data in a structured, tag-based format similar to HTML. While largely replaced by JSON for modern web APIs, XML is still widely used in enterprise systems, SOAP web services, RSS feeds, and configuration files like Android's `AndroidManifest.xml`.
+  </Accordion>
+
+  <Accordion title="Endpoint">
+    An API endpoint is a specific URL that represents a resource or action in your API. For example, `GET /api/users/42` is an endpoint that retrieves user number 42. Each endpoint corresponds to a specific function on the server, and API documentation lists all available endpoints along with their expected inputs and outputs.
+  </Accordion>
+
+  <Accordion title="HTTP Methods — GET, POST, PUT, DELETE">
+    HTTP methods define the intended action for a request to an endpoint. `GET` retrieves data, `POST` creates a new resource, `PUT` updates an existing resource (or creates it if absent), and `DELETE` removes a resource. Together they form the foundation of RESTful API design, mapping to the classic CRUD operations (Create, Read, Update, Delete).
+  </Accordion>
+
+  <Accordion title="Authentication Token">
+    An authentication token is a credential — typically a long string — that proves your identity to an API without transmitting your password on every request. After logging in, you receive a token (often a JWT — JSON Web Token) that you include in subsequent request headers. Tokens can carry expiration times and permission scopes, limiting what actions they authorize.
+  </Accordion>
+
+  <Accordion title="Webhook">
+    A webhook is a way for one service to automatically notify another when an event occurs, by sending an HTTP POST request to a URL you specify. Instead of your app repeatedly polling an API to check for updates, the external service pushes the update to you the moment it happens. Webhooks are used for payment notifications, repository push events, form submissions, and real-time data pipelines.
+  </Accordion>
+
+  <Accordion title="SDK — Software Development Kit">
+    An SDK is a collection of tools, libraries, documentation, and code samples that help developers build applications for a specific platform or service. Instead of writing low-level HTTP requests to an API manually, you use the provider's SDK which handles authentication, serialization, and error handling for you. Most major platforms — AWS, Stripe, Twilio — offer SDKs for popular programming languages.
+  </Accordion>
+</AccordionGroup>

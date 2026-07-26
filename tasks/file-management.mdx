@@ -1,0 +1,308 @@
+---
+title: "File Management: Organize, Move, and Protect Your Files"
+sidebarTitle: "File Management"
+description: "Learn how to organize, copy, move, rename, compress, and back up your files on Windows, macOS, and Linux with practical step-by-step guidance."
+---
+
+File management is one of the most foundational computing skills you can develop. Whether you're sorting a cluttered Downloads folder, automating backups, or searching for a file buried deep in a directory tree, understanding how your operating system handles files saves you time and prevents costly mistakes. This guide walks you through the essential operations — from basic folder organization to file permissions — across Windows, macOS, and Linux.
+
+## Organizing Your Files
+
+A consistent folder structure and naming convention makes every other file operation easier. Before you move a single file, take a few minutes to plan your layout.
+
+**Recommended folder structure:**
+
+```
+~/Documents/
+  work/
+    projects/
+    invoices/
+  personal/
+    finance/
+    health/
+~/Downloads/          ← temporary landing zone; clear weekly
+~/Archive/            ← completed or rarely-accessed items
+```
+
+**Naming conventions to follow:**
+
+- Use lowercase letters and hyphens instead of spaces: `q1-report-2024.pdf`
+- Include dates in `YYYY-MM-DD` format so files sort chronologically: `2024-06-15-meeting-notes.md`
+- Be descriptive but concise — aim for clarity at a glance
+- Avoid special characters (`\ / : * ? " < > |`) that cause cross-platform issues
+- Version files explicitly rather than using `final`, `final2`, `FINAL_v3`: prefer `report-v1.docx`, `report-v2.docx`
+
+<Tip>
+  Before you run any bulk rename or move operation, back up your files or take a snapshot. A single mistyped glob pattern can rename hundreds of files at once.
+</Tip>
+
+## Common File Operations
+
+<Steps>
+  <Step title="Copy a file">
+    Copying creates a duplicate at the destination while leaving the original in place.
+
+    <CodeGroup>
+      ```bash macOS / Linux
+      cp report.pdf ~/Documents/work/projects/report.pdf
+
+      # Copy an entire folder (recursive)
+      cp -r ~/Downloads/project-assets ~/Documents/work/projects/
+      ```
+
+      ```powershell Windows (PowerShell)
+      Copy-Item report.pdf -Destination "$HOME\Documents\work\projects\report.pdf"
+
+      # Copy an entire folder
+      Copy-Item -Path "$HOME\Downloads\project-assets" `
+        -Destination "$HOME\Documents\work\projects\" -Recurse
+      ```
+
+      ```batch Windows (cmd)
+      copy report.pdf "%USERPROFILE%\Documents\work\projects\report.pdf"
+
+      :: Copy a folder
+      xcopy /E /I "%USERPROFILE%\Downloads\project-assets" ^
+            "%USERPROFILE%\Documents\work\projects\project-assets"
+      ```
+    </CodeGroup>
+
+    In **File Explorer** (Windows) or **Finder** (macOS), right-click the file and choose **Copy**, then navigate to the destination and choose **Paste**.
+  </Step>
+
+  <Step title="Move a file">
+    Moving transfers the file to a new location and removes it from the original path.
+
+    <CodeGroup>
+      ```bash macOS / Linux
+      mv report.pdf ~/Documents/work/projects/report.pdf
+
+      # Move all PDFs in the current folder
+      mv *.pdf ~/Documents/work/projects/
+      ```
+
+      ```powershell Windows (PowerShell)
+      Move-Item report.pdf -Destination "$HOME\Documents\work\projects\report.pdf"
+
+      # Move all PDFs
+      Move-Item *.pdf -Destination "$HOME\Documents\work\projects\"
+      ```
+
+      ```batch Windows (cmd)
+      move report.pdf "%USERPROFILE%\Documents\work\projects\report.pdf"
+      ```
+    </CodeGroup>
+
+    In **File Explorer** or **Finder**, drag the file to the destination folder, or right-click → **Cut** → navigate → **Paste**.
+  </Step>
+
+  <Step title="Rename a file">
+    <CodeGroup>
+      ```bash macOS / Linux
+      mv old-name.txt new-name.txt
+      ```
+
+      ```powershell Windows (PowerShell)
+      Rename-Item old-name.txt -NewName new-name.txt
+      ```
+
+      ```batch Windows (cmd)
+      ren old-name.txt new-name.txt
+      ```
+    </CodeGroup>
+
+    In **File Explorer** or **Finder**, click once to select, press **F2** (Windows) or press **Return** (macOS), type the new name, and press **Enter/Return**.
+  </Step>
+
+  <Step title="Delete a file">
+    <CodeGroup>
+      ```bash macOS / Linux
+      # Move to Trash (macOS)
+      trash report.pdf          # requires 'trash' CLI tool
+
+      # Permanent delete (Linux/macOS) — no undo
+      rm report.pdf
+
+      # Delete a folder and its contents — use with caution
+      rm -rf ~/Downloads/old-project/
+      ```
+
+      ```powershell Windows (PowerShell)
+      # Send to Recycle Bin
+      Remove-Item report.pdf
+
+      # Permanently delete (bypass Recycle Bin)
+      Remove-Item report.pdf -Force
+      ```
+    </CodeGroup>
+
+    <Warning>
+      `rm -rf` on Linux/macOS is immediate and permanent — there is no Recycle Bin safety net. Double-check your path before pressing Enter.
+    </Warning>
+  </Step>
+
+  <Step title="Restore a file from Trash">
+    - **Windows:** Open the **Recycle Bin** on your desktop, right-click the file, and select **Restore**.
+    - **macOS:** Open the **Trash** in the Dock, right-click the file, and select **Put Back**.
+    - **Linux (GNOME/KDE):** Open **Files** → **Trash**, right-click the file, and select **Restore**.
+
+    If you deleted with `rm` on Linux/macOS, recovery requires a dedicated tool such as `testdisk` or `photorec` — and is not guaranteed.
+  </Step>
+</Steps>
+
+## Compressing Files
+
+Compression reduces file size and bundles multiple files into a single archive, making sharing and storage more efficient.
+
+<CodeGroup>
+  ```bash macOS / Linux — zip
+  # Create a zip archive
+  zip -r project.zip ./project-folder/
+
+  # Extract a zip archive
+  unzip project.zip
+
+  # Extract to a specific directory
+  unzip project.zip -d ~/Documents/extracted/
+  ```
+
+  ```bash macOS / Linux — tar.gz
+  # Create a gzip-compressed tarball
+  tar -czf project.tar.gz ./project-folder/
+
+  # Extract a tarball
+  tar -xzf project.tar.gz
+
+  # List contents without extracting
+  tar -tzf project.tar.gz
+  ```
+
+  ```powershell Windows (PowerShell)
+  # Create a zip archive
+  Compress-Archive -Path .\project-folder\ -DestinationPath project.zip
+
+  # Extract a zip archive
+  Expand-Archive -Path project.zip -DestinationPath .\extracted\
+  ```
+</CodeGroup>
+
+On **Windows**, you can also right-click any file or folder in File Explorer and choose **Send to → Compressed (zipped) folder**. On **macOS**, right-click and select **Compress**.
+
+<Accordion title="Common archive formats at a glance">
+  | Format | Best for | Notes |
+  |--------|----------|-------|
+  | `.zip` | Universal sharing | Supported natively on Windows, macOS, Linux |
+  | `.tar.gz` | Linux/macOS projects | Preserves Unix permissions |
+  | `.tar.bz2` | Smaller archives | Slower to compress/decompress than gzip |
+  | `.7z` | Maximum compression | Requires 7-Zip; not always pre-installed |
+  | `.rar` | Windows legacy | Requires third-party tool to create |
+</Accordion>
+
+## Searching for Files
+
+<Steps>
+  <Step title="Search on Windows">
+    - Press **Win + S** or click the Search bar in the taskbar to open Windows Search.
+    - Type a filename or phrase — Windows indexes common locations automatically.
+
+    For more control, use the command line:
+
+    ```batch
+    :: Find all text files in the current directory tree
+    dir /S /B *.txt
+
+    :: Search for a file by name
+    where /R C:\Users\YourName report.pdf
+    ```
+
+    ```powershell
+    # Find files modified in the last 7 days
+    Get-ChildItem -Recurse -Filter "*.log" |
+      Where-Object { $_.LastWriteTime -gt (Get-Date).AddDays(-7) }
+    ```
+  </Step>
+
+  <Step title="Search on macOS">
+    - Press **Cmd + Space** to open **Spotlight**, then type a filename or phrase.
+    - In **Finder**, press **Cmd + F** to open a search with filter options.
+
+    For terminal searches:
+
+    ```bash
+    # Find a file by name (case-insensitive)
+    find ~ -iname "report.pdf"
+
+    # Find files modified within the last 3 days
+    find ~/Documents -mtime -3
+
+    # Search file contents
+    grep -r "quarterly revenue" ~/Documents/
+    ```
+  </Step>
+
+  <Step title="Search on Linux">
+    ```bash
+    # Find by filename
+    find /home/username -name "report.pdf"
+
+    # Find all files larger than 100 MB
+    find / -size +100M -type f 2>/dev/null
+
+    # Search inside files for a string
+    grep -r "error" /var/log/ --include="*.log"
+
+    # Fast filename search using the locate database
+    locate report.pdf
+
+    # Update the locate database
+    sudo updatedb
+    ```
+  </Step>
+</Steps>
+
+## File Permissions
+
+Permissions control who can read, modify, or execute a file. Understanding them helps you share files safely and troubleshoot "permission denied" errors.
+
+**Unix permissions (macOS & Linux)**
+
+Every file has three permission sets: **owner**, **group**, and **others**. Each set has three bits: **r**ead, **w**rite, and e**x**ecute.
+
+```bash
+# View permissions
+ls -l report.pdf
+# -rw-r--r--  1 alice  staff  204800 Jun 15 10:23 report.pdf
+#  ^owner^    ^group^  ^others^
+
+# Give the owner execute permission
+chmod u+x script.sh
+
+# Set permissions numerically (755 = rwxr-xr-x)
+chmod 755 script.sh
+
+# Change file owner
+sudo chown bob:staff report.pdf
+```
+
+**Windows permissions**
+
+Windows uses Access Control Lists (ACLs). You can manage them via the GUI or PowerShell:
+
+```powershell
+# View a file's ACL
+Get-Acl report.pdf | Format-List
+
+# Grant a user read/write access
+$acl = Get-Acl report.pdf
+$rule = New-Object System.Security.AccessControl.FileSystemAccessRule(
+  "DOMAIN\Bob", "ReadAndExecute", "Allow"
+)
+$acl.AddAccessRule($rule)
+Set-Acl report.pdf $acl
+```
+
+In **File Explorer**, right-click a file → **Properties** → **Security** tab to view and edit permissions through a graphical interface.
+
+<Note>
+  On shared or networked systems, always apply the principle of least privilege: grant only the minimum permissions necessary for the task.
+</Note>

@@ -1,0 +1,91 @@
+---
+title: "Software Glossary: OS, Applications, and Licensing"
+sidebarTitle: "Software"
+description: "Plain-language definitions for software terms — operating systems, applications, drivers, firmware, software licensing, and update cycles explained."
+---
+
+Software is what brings hardware to life — it's the layer of instructions that tells your components what to do and how to do it. From the operating system managing every process on your machine to the small firmware chip that wakes your keyboard, software terminology covers a wide spectrum. This glossary defines the most important terms across operating systems, applications, drivers, licensing, and update management so you can speak confidently about the software stack running your work and personal life.
+
+<AccordionGroup>
+
+<Accordion title="Operating Systems">
+
+**Operating System (OS)** — The foundational software that manages your computer's hardware and provides the environment in which all other programs run. Windows, macOS, and Linux are the most widely used desktop operating systems.
+
+**Kernel** — The core of an operating system that directly manages CPU, memory, and device communication. The kernel runs with the highest level of system privilege and acts as the bridge between your software and the physical hardware.
+
+**GUI (Graphical User Interface)** — A visual interface that lets you interact with your computer using windows, icons, menus, and a pointer device. GUIs make computing accessible to users without technical backgrounds by replacing text commands with visual metaphors.
+
+**CLI (Command-Line Interface)** — A text-based interface where you type commands directly to interact with the operating system or applications. CLIs are favored by developers and system administrators for automation, scripting, and tasks that benefit from precision and speed.
+
+**Virtualization** — A technology that lets a single physical machine run multiple isolated operating systems simultaneously by abstracting hardware resources. Virtualization is widely used in cloud infrastructure, development environments, and enterprise IT.
+
+**Hypervisor** — The software layer that creates and manages virtual machines (VMs) on a physical host. Type 1 hypervisors (like VMware ESXi) run directly on hardware; Type 2 hypervisors (like VirtualBox) run on top of a host operating system.
+
+</Accordion>
+
+<Accordion title="Applications & Utilities">
+
+**Application** — Any software program designed to perform specific tasks for end users, as opposed to system software that manages the machine itself. Applications range from word processors and browsers to video editors and IDEs.
+
+**Native App** — An application built specifically for a particular operating system or platform using its native frameworks and APIs. Native apps typically offer the best performance, tightest hardware integration, and access to OS-specific features.
+
+**Web App** — An application that runs inside a web browser rather than being installed locally on your device. Web apps are platform-agnostic and update automatically, though they may have limited access to local hardware resources.
+
+**SaaS (Software as a Service)** — A software delivery model where you access an application over the internet on a subscription basis rather than installing and maintaining it yourself. Google Workspace, Slack, and Salesforce are common SaaS examples.
+
+**Middleware** — Software that acts as a bridge between different applications or between an application and the operating system. Middleware handles tasks like authentication, messaging, and data translation so that disparate systems can communicate.
+
+**API (Application Programming Interface)** — A defined set of rules and endpoints that allows one piece of software to communicate with another. APIs let developers build integrations and extend functionality without needing access to another application's internal code.
+
+</Accordion>
+
+<Accordion title="Drivers & Firmware">
+
+**Device Driver** — A small software program that allows the operating system to communicate with a specific hardware device such as a printer, GPU, or network adapter. Keeping drivers up to date ensures compatibility and can improve performance and stability.
+
+**Firmware** — Low-level software permanently stored on a hardware component that controls its basic operation. Unlike regular software, firmware is tied closely to the hardware it runs on — examples include the code on your router, SSD controller, or smart TV.
+
+**BIOS (Basic Input/Output System)** — The legacy firmware interface stored on a chip on your motherboard that initializes hardware and hands control to the operating system during boot. Most modern systems have replaced BIOS with UEFI.
+
+**UEFI (Unified Extensible Firmware Interface)** — The modern replacement for BIOS that provides a richer graphical interface, faster boot times, support for drives larger than 2 TB, and improved security features like Secure Boot.
+
+**Bootloader** — A small program that runs after firmware initialization and is responsible for loading the operating system into memory. On multi-boot systems, the bootloader (such as GRUB on Linux) presents a menu letting you choose which OS to start.
+
+</Accordion>
+
+<Accordion title="Software Licensing">
+
+**Open Source** — Software whose source code is publicly available for anyone to view, modify, and distribute, subject to the terms of its license. Popular open-source licenses include MIT, GPL, and Apache 2.0.
+
+**Proprietary Software** — Software whose source code is not publicly available and whose use is governed by a restrictive license. You can use proprietary software under the terms the vendor sets, but you generally cannot modify or redistribute it.
+
+**Freeware** — Software that is available at no cost but remains proprietary — you can use it for free, but you cannot view or modify the source code. Freeware is different from open-source software, which grants additional rights.
+
+**Shareware** — Software distributed for free on a trial basis, often with limited features or a time restriction, with the expectation that users pay for a full license if they continue using it.
+
+**EULA (End User License Agreement)** — A legal contract between you and the software publisher that outlines the terms under which you may use the software. The EULA defines restrictions on copying, redistribution, and reverse engineering.
+
+**SLA (Service Level Agreement)** — A formal agreement between a service provider and a customer that specifies expected levels of availability, performance, and support. SLAs are common in cloud services and enterprise software contracts.
+
+</Accordion>
+
+<Accordion title="Updates & Versioning">
+
+**Software Update** — A release that delivers bug fixes, security patches, or new features to an installed application or operating system. Keeping software updated is one of the most effective ways to protect against security vulnerabilities.
+
+**Patch** — A targeted update that fixes a specific bug or closes a security vulnerability without introducing major new features. Security patches should be applied as quickly as possible once released.
+
+**Version (Major / Minor / Patch)** — A numbering scheme (commonly written as `MAJOR.MINOR.PATCH`) that communicates the nature of changes in a release. A major version bump indicates breaking changes; a minor bump adds features without breaking existing ones; a patch bump fixes bugs.
+
+**LTS Release (Long-Term Support)** — A software version designated to receive security and maintenance updates for an extended period — often several years — beyond the standard support window. LTS versions are popular in enterprise environments where stability matters more than the latest features.
+
+**End of Life (EOL)** — The date after which a software version or product no longer receives updates, security patches, or official support from its developer. Running EOL software exposes your system to unpatched vulnerabilities.
+
+</Accordion>
+
+</AccordionGroup>
+
+<Note>
+Ready to put your software knowledge to work? Head over to [Development Tasks](/tasks/development) for hands-on guides covering coding environments, build tools, version control, and deployment workflows.
+</Note>

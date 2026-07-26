@@ -1,0 +1,93 @@
+---
+title: "Networking Glossary: IP, DNS, TCP/IP, and Protocols"
+sidebarTitle: "Networking"
+description: "Comprehensive networking terminology — IP addresses, DNS, TCP/IP, HTTP, firewalls, VPNs, bandwidth, latency, and common protocols defined."
+---
+
+Networking is the invisible backbone that connects your devices to each other and to the wider internet. Whether you're troubleshooting a slow connection, configuring a home router, or designing a cloud architecture, you'll constantly encounter a dense vocabulary of acronyms and protocols. This glossary demystifies the most important networking terms — from the addressing schemes that route your data to the metrics that measure how well your network is performing — so you can diagnose problems and make informed decisions with confidence.
+
+<AccordionGroup>
+
+<Accordion title="Addressing & Protocols">
+
+**IP Address (IPv4 / IPv6)** — A unique numerical label assigned to every device on a network that enables routing of data to the correct destination. IPv4 addresses use a 32-bit format (e.g., `192.168.1.1`) while IPv6 uses 128 bits (e.g., `2001:0db8::1`) to accommodate the vastly larger number of internet-connected devices.
+
+**MAC Address (Media Access Control)** — A hardware identifier permanently assigned to a network interface card (NIC) that uniquely identifies a device at the data-link layer of a network. MAC addresses are used for local network communication and take the form of six pairs of hexadecimal digits, e.g., `A4:C3:F0:85:AC:2D`.
+
+**Subnet Mask** — A 32-bit number used alongside an IP address to divide a network into smaller sub-networks (subnets). The subnet mask tells devices which part of an IP address identifies the network and which part identifies the specific host.
+
+**CIDR (Classless Inter-Domain Routing)** — A compact notation for representing IP address ranges that combines the IP address with a prefix length, e.g., `192.168.1.0/24`. CIDR replaced the older class-based system and gives network administrators more flexibility in allocating address space.
+
+**DNS (Domain Name System)** — The internet's distributed directory service that translates human-readable domain names like `example.com` into the IP addresses machines use to route traffic. Without DNS, you would need to memorize numeric IP addresses to visit any website.
+
+**DHCP (Dynamic Host Configuration Protocol)** — A network protocol that automatically assigns IP addresses and other configuration parameters (such as subnet mask and default gateway) to devices when they join a network, eliminating the need for manual configuration.
+
+**TCP (Transmission Control Protocol)** — A connection-oriented transport protocol that guarantees reliable, ordered delivery of data between two endpoints. TCP establishes a handshake before transmitting and retransmits any packets that are lost or corrupted, making it ideal for web browsing, email, and file transfers.
+
+**UDP (User Datagram Protocol)** — A connectionless transport protocol that sends data without establishing a prior connection or guaranteeing delivery. UDP's lower overhead makes it the preferred choice for latency-sensitive applications like video streaming, online gaming, and VoIP.
+
+**HTTP / HTTPS** — HyperText Transfer Protocol is the foundation of data communication on the web, defining how browsers and servers request and exchange content. HTTPS adds TLS encryption to HTTP, securing the data in transit so third parties cannot read or alter it.
+
+**FTP (File Transfer Protocol)** — A standard protocol for transferring files between a client and a server over a TCP network. FTP sends data in plain text; SFTP (SSH File Transfer Protocol) or FTPS add encryption for secure file transfers.
+
+**SMTP (Simple Mail Transfer Protocol)** — The protocol used to send outgoing email between mail servers and from email clients to servers. SMTP handles the delivery portion of email; receiving protocols like IMAP or POP3 handle retrieval.
+
+**SSH (Secure Shell)** — A cryptographic protocol that provides a secure, encrypted channel for remote command-line access to servers and network devices. SSH replaced the older, unencrypted Telnet protocol and is the standard tool for remote administration.
+
+**TLS / SSL (Transport Layer Security / Secure Sockets Layer)** — Cryptographic protocols that establish an encrypted connection between two parties over a network. SSL is the older, now-deprecated predecessor; TLS (currently TLS 1.3) is the modern standard powering HTTPS and other secure communications.
+
+</Accordion>
+
+<Accordion title="Infrastructure">
+
+**Router** — A network device that forwards data packets between different networks, determining the best path for traffic to travel from source to destination. Your home router connects your local network (LAN) to your internet service provider's network (WAN).
+
+**Switch** — A network device that connects multiple devices within the same local area network (LAN) and forwards data only to the specific device it's addressed to, improving efficiency compared to older hubs that broadcast to all ports.
+
+**Gateway** — A node on a network that serves as an entry and exit point to another network — typically the internet. In home networks, your router usually acts as the default gateway for all devices on the LAN.
+
+**Firewall** — A security system that monitors and controls incoming and outgoing network traffic based on a set of rules. Firewalls can be hardware appliances, software programs, or cloud-based services and are a fundamental component of any network security strategy.
+
+**Load Balancer** — A device or service that distributes incoming network traffic across multiple servers to prevent any single server from becoming a bottleneck. Load balancers improve availability, scalability, and fault tolerance for web applications and APIs.
+
+**CDN (Content Delivery Network)** — A geographically distributed group of servers that caches copies of content (images, scripts, video) close to end users. CDNs reduce latency and server load by serving requests from the node nearest the user rather than the origin server.
+
+**ISP (Internet Service Provider)** — A company that provides individuals and organizations with access to the internet, typically via cable, fiber, DSL, or cellular connections. Your ISP assigns your household or business its public IP address and is responsible for the connection between your gateway and the broader internet.
+
+</Accordion>
+
+<Accordion title="Security & Privacy">
+
+**VPN (Virtual Private Network)** — A service that encrypts your internet traffic and routes it through a server in a location of your choosing, masking your real IP address and protecting your data from eavesdropping on untrusted networks. VPNs are used for privacy, remote work access, and bypassing geo-restrictions.
+
+**Proxy** — An intermediary server that sits between your device and the internet, forwarding requests on your behalf. Proxies can provide anonymity, cache content for faster access, or filter traffic, though they do not encrypt data the way a VPN does.
+
+**NAT (Network Address Translation)** — A method by which a router maps multiple private IP addresses on a local network to a single public IP address for outbound internet traffic. NAT conserves public IPv4 addresses and provides a basic layer of obscurity for internal devices.
+
+**Port Forwarding** — A NAT configuration that directs incoming traffic on a specific port to a designated device inside a private network. Port forwarding is commonly used to host game servers, remote desktop services, or self-hosted applications behind a router.
+
+**Zero Trust** — A security model that operates on the principle of "never trust, always verify" — no user, device, or network segment is automatically trusted, even inside the corporate perimeter. Zero Trust requires continuous authentication and strict access controls for every resource.
+
+</Accordion>
+
+<Accordion title="Performance Metrics">
+
+**Bandwidth** — The maximum data transfer capacity of a network connection, typically measured in megabits per second (Mbps) or gigabits per second (Gbps). Bandwidth is a theoretical ceiling; actual throughput is almost always lower due to overhead and network conditions.
+
+**Throughput** — The actual amount of data successfully transferred over a network in a given time period. Throughput reflects real-world performance after accounting for protocol overhead, congestion, and retransmissions, and is always at or below the available bandwidth.
+
+**Latency** — The time it takes for a data packet to travel from its source to its destination, typically measured in milliseconds (ms). Low latency is critical for real-time applications like video calls, online gaming, and financial trading.
+
+**Ping** — A network utility that sends ICMP echo request packets to a target host and measures the round-trip time for the response. Ping results give you a quick read on reachability and latency to a specific server or IP address.
+
+**Packet Loss** — The percentage of data packets sent across a network that fail to reach their destination. Even small amounts of packet loss (1–2%) can significantly degrade the quality of voice calls, video streams, and interactive applications.
+
+**Jitter** — The variation in latency over time — how much your ping fluctuates between measurements. High jitter causes audio and video calls to sound choppy or break up, even when average latency is acceptable.
+
+</Accordion>
+
+</AccordionGroup>
+
+<Tip>
+Networking and security go hand in hand. After you're comfortable with these networking concepts, check out the **Security Glossary** for definitions of VPNs, firewalls, intrusion detection, and encryption — the tools that keep your network traffic safe.
+</Tip>

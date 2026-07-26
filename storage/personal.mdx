@@ -1,0 +1,111 @@
+---
+title: "Personal Storage: Affordable Solutions for Home Users"
+sidebarTitle: "Personal"
+description: "Personal storage recommendations for home users and students — covering USB drives, external HDDs, cloud sync services, and home NAS for small collections."
+---
+
+Personal storage is for individual users who need a reliable, affordable way to store and protect everyday files — documents, photos, music, videos, and device backups. If you're managing up to 2TB of data and your priority is simplicity and cost over raw performance, this tier is your starting point. You don't need enterprise-grade hardware, but you do need a deliberate backup habit before a drive failure turns a bad day into a permanent one.
+
+## Local Storage Options
+
+Local storage gives you fast access without depending on an internet connection. The right choice depends on whether you need portability, bulk capacity, or speed for active work.
+
+### USB Flash Drives
+
+USB flash drives are the easiest way to move files between devices, but their convenience masks a real limitation: they are not reliable long-term storage. Flash memory degrades with use and time, and most consumer drives lack error-correction features that enterprise storage takes for granted.
+
+**Use them for:** Transferring files, carrying presentations, short-term data shuttling.  
+**Don't use them for:** Your only copy of anything important.
+
+- **Recommended capacity:** 64GB–256GB covers most transfer needs without overspending.
+- **Look for:** USB 3.x (3.0, 3.1, or 3.2) — speeds jump from ~25 MB/s on USB 2.0 to 100–400 MB/s on USB 3.x, which makes a real difference when moving large files.
+
+<Warning>
+  USB drives fail without warning and without a predictable lifespan. Never treat a flash drive as a backup — treat it as a convenience tool only.
+</Warning>
+
+### External HDDs
+
+External hard drives offer the best capacity-per-dollar ratio of any personal storage option. A spinning HDD stores large amounts of data affordably, making it the right choice for backups, media libraries, and bulk file storage you access a few times a week.
+
+- **Sweet spot capacity:** 1TB–4TB balances cost and usability. At current prices, 2TB external HDDs offer strong value for most home users.
+- **Realistic speeds:** 100–130 MB/s sequential — adequate for backups and media playback, slower for frequent large-file access.
+- **Examples:** Western Digital My Passport, Seagate Backup Plus.
+- **Handle with care:** Spinning drives are vulnerable to physical shock. Don't drop or jostle a running HDD.
+
+### External SSDs
+
+External SSDs cost more per gigabyte than HDDs but deliver significantly faster speeds and much better durability. If you regularly access large files on the go — editing photos on a laptop, running a portable dev environment — an external SSD is worth the premium.
+
+- **Use case:** Portable fast storage for active projects, frequent access, and any situation where you can't risk a drive dying from a bump.
+- **Typical speeds:** 500 MB/s–1,050 MB/s on USB 3.2 Gen 2 connections.
+- **Examples:** Samsung T7 (up to 1,050 MB/s), WD My Passport SSD.
+- **Capacity range:** 500GB–4TB, though cost rises sharply above 2TB.
+
+## Cloud Storage Services
+
+Cloud storage keeps a copy of your files on remote servers, accessible from any device with an internet connection. For personal users, cloud sync services fill two roles: cross-device access and offsite backup.
+
+### Major Providers
+
+| Service | Free Storage | Paid Plans Start At | Notes |
+|---------|-------------|---------------------|-------|
+| Google Drive | 15GB | ~$3/month (100GB) | Shared with Gmail and Photos |
+| iCloud | 5GB | $0.99/month (50GB) | Deep Apple ecosystem integration |
+| OneDrive | 5GB | $1.99/month (100GB) | Included with Microsoft 365 |
+| Dropbox | 2GB | ~$10/month (2TB) | Strong desktop sync and sharing |
+
+**Use cases:**
+- Syncing documents, photos, and notes automatically across your phone, tablet, and laptop.
+- Sharing files with family or collaborators without emailing attachments.
+- Keeping an offsite copy of your most important data (see backup strategy below).
+
+<Tip>
+  Use your cloud service as the **offsite copy** in a 3-2-1 backup strategy: three copies of your data, on two different media types, with one copy offsite. Local HDD covers the on-premises copies; cloud covers the offsite leg.
+</Tip>
+
+## Home NAS (Entry-Level)
+
+A Network Attached Storage (NAS) device is a small, always-on file server that sits on your home network. You store drives inside it and access them from any device on your network — or remotely over the internet. A NAS makes sense for personal use when you have multiple devices that need to share storage, a media library you want to stream at home, or enough data that you want RAID protection without cloud costs.
+
+### When Does a NAS Make Sense?
+
+- You have 2+ computers or devices that all need access to the same files.
+- You want to run a home media server (Plex, Jellyfin).
+- You've outgrown cloud storage costs and want local redundancy.
+- You want automated backups from all household devices to one location.
+
+### Entry-Level Options
+
+| NAS | Bays | CPU | Best For |
+|-----|------|-----|----------|
+| Synology DS223 | 2-bay | Realtek RTD1619B | First-time NAS users, small media libraries |
+| QNAP TS-233 | 2-bay | Realtek RTD1622 | Budget home NAS with solid app support |
+
+Both units support RAID 1 (mirroring across two drives), which protects you if one drive fails. Pair them with NAS-rated drives like WD Red or Seagate IronWolf for reliability.
+
+**Benefits over external drives:**
+- Always accessible without plugging anything in.
+- Multiple devices can read and write simultaneously.
+- RAID 1 keeps your data safe through a single drive failure.
+- Remote access via manufacturer apps (Synology Drive, QNAP myQNAPcloud).
+
+## Backup Strategy for Personal Users
+
+A backup strategy isn't complicated, but it does require consistency. Follow these three steps to cover the most likely failure scenarios — accidental deletion, drive failure, and theft or physical damage.
+
+<Steps>
+  <Step title="Keep your active files on your primary device">
+    Your laptop or desktop is your working copy. Keep files organized so you know what needs protecting. Enable your OS's built-in versioning (Time Machine on macOS, File History on Windows) for quick recovery of accidentally deleted or overwritten files.
+  </Step>
+  <Step title="Back up to an external HDD weekly">
+    Connect an external HDD and run a full backup at least once a week. Use Time Machine, Windows Backup, or a tool like Macrium Reflect (Windows) or Carbon Copy Cloner (macOS). Weekly backups mean your worst-case loss is one week of work — acceptable for most personal data.
+  </Step>
+  <Step title="Sync key folders to cloud automatically">
+    Set your cloud service to automatically sync your Documents, Desktop, and Photos folders. This gives you a continuous offsite copy of your most important data without any manual effort. If your home burns down or your laptop is stolen, the cloud copy is your recovery path.
+  </Step>
+</Steps>
+
+<Warning>
+  USB flash drives are **not a backup**. They lack the durability for long-term storage, have no error-correction for silent data corruption, and fail without warning. A file you "backed up" to a flash drive two years ago may be unreadable today. Use an external HDD or cloud service for any backup you're counting on.
+</Warning>

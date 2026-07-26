@@ -1,0 +1,366 @@
+---
+title: "Development Workflows: Set Up, Code, Build, and Deploy"
+sidebarTitle: "Development"
+description: "Step-by-step development workflow guide — setting up a dev environment, version control with Git, building projects, and deploying to production."
+---
+
+A reliable development workflow is the backbone of productive software work. When your environment is consistent, your version history is clean, and your deployment process is repeatable, you spend more time writing code and less time firefighting. This guide takes you from a blank machine to a deployed project, covering environment setup, Git version control, package management, testing, and deployment strategies — regardless of your experience level.
+
+<Tip>
+  Store your project's secrets (API keys, database passwords) in environment variables or a `.env` file, and always add `.env` to your `.gitignore`. Similarly, add `node_modules/`, `__pycache__/`, and build output directories to `.gitignore` so they never end up in your repository.
+</Tip>
+
+## Setting Up a Development Environment
+
+<Steps>
+  <Step title="Install a code editor">
+    **Visual Studio Code** is the most widely used editor for web and general development. Download it from [code.visualstudio.com](https://code.visualstudio.com).
+
+    Once installed, add extensions for your language of choice:
+    - **ESLint** and **Prettier** for JavaScript/TypeScript
+    - **Python** (ms-python.python) for Python
+    - **GitLens** for enhanced Git history
+
+    Other popular choices include **JetBrains IDEs** (language-specific, paid), **Neovim** (terminal-based, highly configurable), and **Zed** (performance-focused, macOS/Linux).
+  </Step>
+
+  <Step title="Install a runtime or language">
+    <CodeGroup>
+      ```bash Node.js (via nvm — recommended)
+      # Install nvm
+      curl -o- https://raw.githubusercontent.com/nvm-sh/nvm/v0.39.7/install.sh | bash
+
+      # Restart your terminal, then install the LTS version of Node
+      nvm install --lts
+      nvm use --lts
+
+      # Verify
+      node --version
+      npm --version
+      ```
+
+      ```bash Python (via pyenv — recommended)
+      # Install pyenv (macOS with Homebrew)
+      brew install pyenv
+
+      # Install pyenv (Linux)
+      curl https://pyenv.run | bash
+
+      # Install a Python version
+      pyenv install 3.12.3
+      pyenv global 3.12.3
+
+      # Verify
+      python --version
+      pip --version
+      ```
+
+      ```powershell Windows
+      # Install Node.js via winget
+      winget install OpenJS.NodeJS.LTS
+
+      # Install Python via winget
+      winget install Python.Python.3.12
+
+      # Or download installers from nodejs.org / python.org
+      ```
+    </CodeGroup>
+  </Step>
+
+  <Step title="Configure your shell and PATH">
+    Make sure your runtime binaries are on your PATH so you can call them from any directory.
+
+    ```bash
+    # Check what's on your PATH
+    echo $PATH          # macOS / Linux
+    $env:PATH           # Windows PowerShell
+
+    # Add a directory to PATH permanently (bash/zsh — add to ~/.bashrc or ~/.zshrc)
+    export PATH="$HOME/.local/bin:$PATH"
+    ```
+
+    After editing your shell config, reload it:
+
+    ```bash
+    source ~/.zshrc     # or: source ~/.bashrc
+    ```
+  </Step>
+
+  <Step title="Verify your setup">
+    ```bash
+    node --version      # e.g. v20.14.0
+    npm --version       # e.g. 10.7.0
+    python --version    # e.g. Python 3.12.3
+    git --version       # e.g. git version 2.45.1
+    ```
+
+    If any command returns "not found", re-check your installation and PATH settings.
+  </Step>
+</Steps>
+
+## Version Control with Git
+
+Git tracks every change to your code, lets you collaborate without overwriting each other's work, and gives you a complete history you can roll back to at any time.
+
+**Core workflow commands:**
+
+```bash
+# Start a new repository in the current directory
+git init
+
+# Download an existing repository
+git clone <repo-url>
+
+# Stage all changed files for the next commit
+git add .
+
+# Stage a specific file
+git add src/app.js
+
+# Save staged changes with a descriptive message
+git commit -m "Add user authentication endpoint"
+
+# Push local commits to the remote repository
+git push origin main
+
+# Pull the latest changes from the remote
+git pull
+
+# Create a new feature branch
+git branch feature/my-feature
+
+# Switch to the feature branch
+git checkout feature/my-feature
+
+# Shortcut: create and switch in one command
+git checkout -b feature/my-feature
+
+# Merge a branch into the current branch
+git merge feature/my-feature
+```
+
+**Everyday inspection commands:**
+
+```bash
+# See what has changed (unstaged)
+git status
+
+# View the commit history
+git log --oneline --graph --decorate
+
+# Show what changed in a specific file
+git diff src/app.js
+
+# Show details of the last commit
+git show HEAD
+```
+
+<Accordion title="Common Git workflows">
+  **Feature branch workflow (recommended for teams):**
+  1. Create a branch: `git checkout -b feature/login-page`
+  2. Make commits on that branch.
+  3. Push the branch: `git push origin feature/login-page`
+  4. Open a Pull Request (GitHub/GitLab) for review.
+  5. Merge into `main` after approval.
+  6. Delete the branch: `git branch -d feature/login-page`
+
+  **Keeping your branch up to date:**
+  ```bash
+  git fetch origin
+  git rebase origin/main     # replays your commits on top of main
+  # or: git merge origin/main
+  ```
+</Accordion>
+
+<Note>
+  Commit early and often with descriptive messages. A commit message should complete the sentence "This commit will…" — for example, "Add password reset email template" is far more useful than "fix stuff".
+</Note>
+
+## Package Management
+
+Package managers install, update, and remove the libraries your project depends on.
+
+**Node.js — npm and alternatives:**
+
+```bash
+# Install all dependencies listed in package.json
+npm install
+
+# Add a new dependency
+npm install express
+
+# Add a development-only dependency
+npm install --save-dev jest
+
+# Remove a package
+npm uninstall lodash
+
+# Run a script defined in package.json
+npm run build
+npm run test
+
+# Using yarn (alternative to npm)
+yarn install
+yarn add express
+yarn add --dev jest
+```
+
+**Python — pip and virtual environments:**
+
+```bash
+# Create an isolated virtual environment
+python -m venv .venv
+
+# Activate it
+source .venv/bin/activate        # macOS / Linux
+.venv\Scripts\Activate.ps1       # Windows PowerShell
+
+# Install a package
+pip install requests
+
+# Install from a requirements file
+pip install -r requirements.txt
+
+# Save current dependencies to a file
+pip freeze > requirements.txt
+
+# Deactivate the virtual environment
+deactivate
+```
+
+**Other package managers you may encounter:**
+
+```bash
+# Rust
+cargo add serde
+
+# Ruby
+bundle install
+gem install rails
+
+# Go
+go get github.com/gin-gonic/gin
+
+# PHP
+composer install
+composer require guzzlehttp/guzzle
+```
+
+## Build and Test
+
+Most projects have a build step that compiles, bundles, or transpiles source code into a deployable artifact, and a test step that verifies correctness.
+
+```bash
+# JavaScript / TypeScript (common patterns)
+npm run build          # Compile / bundle (e.g., via Webpack, Vite, tsc)
+npm test               # Run the test suite (e.g., Jest, Vitest)
+npm run lint           # Static analysis
+
+# Python
+python -m pytest                 # Run all tests
+python -m pytest tests/auth/     # Run tests in a specific directory
+python -m pytest -v              # Verbose output
+
+# Generic Make-based projects
+make build
+make test
+
+# Go
+go build ./...
+go test ./...
+
+# Rust
+cargo build --release
+cargo test
+```
+
+<Tip>
+  Integrate tests into your Git workflow with a pre-commit hook or a CI pipeline (GitHub Actions, GitLab CI, CircleCI). Catching a failing test before it reaches `main` is far cheaper than debugging a production incident.
+</Tip>
+
+**A minimal GitHub Actions CI example (`.github/workflows/ci.yml`):**
+
+```yaml
+name: CI
+
+on: [push, pull_request]
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+      - run: npm install
+      - run: npm test
+```
+
+## Deploying Your Project
+
+Deployment takes your tested build and makes it available to real users. The right approach depends on your project's size, traffic, and infrastructure requirements.
+
+<CardGroup cols={2}>
+  <Card title="Static Hosting" icon="globe">
+    Best for front-end sites, documentation, and single-page apps (SPAs). Your build output (HTML, CSS, JS) is served directly from a CDN with zero server management.
+
+    **Popular options:** Netlify, Vercel, GitHub Pages, Cloudflare Pages
+
+    ```bash
+    # Deploy with the Netlify CLI
+    npm install -g netlify-cli
+    netlify deploy --prod --dir=dist
+    ```
+  </Card>
+
+  <Card title="Platform as a Service (PaaS)" icon="cloud">
+    A managed platform handles the server, OS, and runtime — you push code and it runs. Great for apps that need a backend without deep infrastructure work.
+
+    **Popular options:** Heroku, Render, Railway, Fly.io
+
+    ```bash
+    # Deploy to Render via Git push (configured in render.yaml)
+    git push origin main
+    ```
+  </Card>
+
+  <Card title="Virtual Private Server (VPS)" icon="server">
+    You manage a Linux VM in the cloud. Full control over the stack — ideal when you need custom configuration or cost efficiency at scale.
+
+    **Popular options:** DigitalOcean Droplets, Linode/Akamai, AWS EC2, Hetzner
+
+    ```bash
+    # Copy a build artifact to your server
+    scp -r dist/ user@your-server-ip:/var/www/myapp/
+
+    # Or use rsync for efficient syncing
+    rsync -avz dist/ user@your-server-ip:/var/www/myapp/
+    ```
+  </Card>
+
+  <Card title="Containers" icon="box">
+    Docker packages your app and all its dependencies into a portable image, eliminating "works on my machine" problems. Kubernetes orchestrates multiple containers at scale.
+
+    ```bash
+    # Build a Docker image
+    docker build -t myapp:latest .
+
+    # Run it locally
+    docker run -p 3000:3000 myapp:latest
+
+    # Push to a registry
+    docker push registry.example.com/myapp:latest
+    ```
+  </Card>
+</CardGroup>
+
+<Accordion title="Choosing a deployment strategy">
+  | Project type | Recommended approach |
+  |--------------|---------------------|
+  | Static site / SPA | Static hosting (Netlify, Vercel) |
+  | Full-stack web app | PaaS (Render, Railway) or containerized VPS |
+  | API / microservice | Containers (Docker + Kubernetes or ECS) |
+  | Data pipeline / batch job | VPS with cron, or serverless functions |
+  | High-traffic production | Kubernetes, load-balanced VPS, or managed cloud services |
+</Accordion>

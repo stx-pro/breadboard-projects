@@ -1,0 +1,68 @@
+---
+title: "Storage Tiers: Choose the Right Storage for Your Needs"
+sidebarTitle: "Overview"
+description: "Compare STX Pro storage tiers — Personal, Professional, and Enterprise — and find the right storage solution for your data volume, budget, and access needs."
+---
+
+Picking the wrong storage tier costs you twice — once when you buy hardware that doesn't fit your workload, and again when you scramble to migrate after outgrowing it. Whether you're a student saving coursework or an engineering team running mission-critical databases, the right tier aligns your capacity, performance, and budget requirements before you commit to infrastructure.
+
+## Tier Comparison Overview
+
+STX Pro organizes storage into three tiers, each matched to a distinct user profile and data workload.
+
+**Personal** targets individual users managing everyday files, photos, and media. The focus is simplicity and affordability — you don't need enterprise redundancy for a home photo library, but you do need a reliable backup routine.
+
+**Professional** serves creators, developers, and power users who push larger volumes and demand faster access. Performance, redundancy, and flexible backup pipelines matter here. A video editor working with 4K RAW footage has fundamentally different needs than a home user syncing documents.
+
+**Enterprise** is designed for teams and organizations where storage underpins business operations. High availability, compliance requirements, disaster recovery planning, and scalable capacity define this tier. Downtime is expensive, and data loss is unacceptable.
+
+### At-a-Glance Comparison
+
+| Tier | Best For | Typical Volume | Key Features | Example Solutions |
+|------|----------|---------------|--------------|-------------------|
+| Personal | Home users, students | Up to 2TB | Simple setup, affordable | USB drives, cloud sync (Google Drive, iCloud) |
+| Professional | Creators, devs | 2TB–20TB | Speed, redundancy, backup | NAS, NVMe arrays, hybrid cloud |
+| Enterprise | Teams, businesses | 20TB+ | HA, compliance, scalability | SAN, object storage, colocation |
+
+## Explore Each Tier
+
+<CardGroup cols={3}>
+  <Card title="Personal" icon="house" href="/storage/personal">
+    Affordable local and cloud options for home users and students managing up to 2TB of everyday files, photos, and media.
+  </Card>
+  <Card title="Professional" icon="briefcase" href="/storage/professional">
+    High-performance NAS, NVMe arrays, and hybrid cloud setups for creators, developers, and power users with serious workloads.
+  </Card>
+  <Card title="Enterprise" icon="building" href="/storage/enterprise">
+    SAN, object storage, and DR planning for organizations that need high availability, compliance, and scalable capacity.
+  </Card>
+</CardGroup>
+
+## Key Storage Concepts
+
+Before you choose a tier, make sure you're familiar with the metrics used to evaluate storage systems. These terms appear throughout this guide.
+
+<AccordionGroup>
+  <Accordion title="Capacity">
+    The total amount of data a storage system can hold, measured in gigabytes (GB), terabytes (TB), or petabytes (PB). Raw capacity differs from usable capacity — RAID configurations and file system overhead reduce the space available for actual data.
+  </Accordion>
+  <Accordion title="Throughput (MB/s)">
+    The rate at which data moves between storage and a host, expressed in megabytes per second. Throughput matters most for sequential workloads like video playback, large file transfers, and bulk backups. A spinning HDD typically delivers 100–200 MB/s; a modern NVMe SSD can exceed 7,000 MB/s.
+  </Accordion>
+  <Accordion title="IOPS">
+    Input/output operations per second — the number of discrete read or write requests a storage device handles each second. IOPS matter most for random-access workloads like databases, virtual machines, and operating system drives. Low IOPS in the wrong place creates bottlenecks that throughput numbers alone won't reveal.
+  </Accordion>
+  <Accordion title="Latency">
+    The time between issuing a storage request and receiving a response, typically measured in milliseconds (ms) or microseconds (µs). Lower is better. NVMe SSDs deliver sub-100µs latency; spinning HDDs often land in the 5–10ms range. Latency is the most user-perceptible performance metric for interactive workloads.
+  </Accordion>
+  <Accordion title="Redundancy">
+    Redundancy means storing data in more than one place so a single component failure doesn't cause data loss. RAID configurations, replication, and mirroring are all forms of redundancy. Redundancy protects against hardware failure — it is not a substitute for backup.
+  </Accordion>
+  <Accordion title="Backup vs. Archive">
+    A **backup** is a restorable copy of active data, kept current and tested for recovery. An **archive** is long-term, infrequently accessed storage for data you need to retain but don't actively use — think compliance records or completed project assets. They serve different purposes and require different storage economics.
+  </Accordion>
+</AccordionGroup>
+
+<Tip>
+  Need deeper definitions? The [STX Pro Storage Glossary](/glossary/data-storage) covers these terms and more — including erasure coding, deduplication, tiered storage, and object vs. block vs. file storage models.
+</Tip>

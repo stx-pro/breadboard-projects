@@ -1,0 +1,107 @@
+---
+title: "Hardware Glossary: CPUs, RAM, GPUs, and More"
+sidebarTitle: "Hardware"
+description: "Definitions for essential computer hardware terms — CPUs, RAM, GPUs, storage drives, motherboards, power supplies, and more, explained clearly."
+---
+
+Whether you're building your first PC, upgrading an aging system, or just trying to decode a product spec sheet, understanding hardware terminology puts you in control. This glossary walks you through the key components that make up a modern computer — from the processor at the heart of every calculation to the power supply keeping everything running. Each section below breaks down the terms you'll encounter most often, explained in plain language so you can make confident decisions.
+
+<AccordionGroup>
+
+<Accordion title="Processors">
+
+**CPU (Central Processing Unit)** — The primary chip responsible for executing instructions and performing calculations in your computer. Think of the CPU as the brain of your system; nearly every task you run passes through it in some form.
+
+**Core** — An independent processing unit within a CPU. Modern CPUs contain multiple cores (dual-core, quad-core, octa-core, etc.), allowing your system to handle several tasks simultaneously rather than switching between them one at a time.
+
+**Clock Speed (GHz)** — A measure of how many cycles per second a CPU can execute, expressed in gigahertz. A higher clock speed generally means faster single-threaded performance, though real-world speed also depends on architecture and core count.
+
+**Cache (L1/L2/L3)** — Ultra-fast memory built directly onto the CPU die, used to store frequently accessed data so the processor doesn't have to wait on slower RAM. L1 cache is the smallest and fastest, L2 is mid-tier, and L3 is the largest shared pool available across all cores.
+
+**Thermal Design Power (TDP)** — The maximum amount of heat, measured in watts, that a CPU (or GPU) is designed to generate under sustained load. TDP guides cooler selection — a 125 W TDP chip needs a more capable heatsink or liquid cooler than a 35 W chip.
+
+</Accordion>
+
+<Accordion title="Memory">
+
+**RAM (Random Access Memory)** — Your system's short-term working memory, used to hold data and instructions that the CPU is actively using. More RAM lets you run more applications at once without your system slowing to a crawl.
+
+**DRAM (Dynamic RAM)** — The most common type of RAM used in consumer computers. DRAM stores each bit of data in a tiny capacitor that must be refreshed thousands of times per second, which is why it's called "dynamic."
+
+**SRAM (Static RAM)** — A faster, more expensive type of RAM that holds data without needing constant refreshing. SRAM is typically used for CPU cache rather than main system memory because of its cost and size.
+
+**DDR5** — The fifth generation of Double Data Rate memory, offering higher bandwidth and lower power consumption compared to DDR4. DDR5 is the standard on most modern platforms and is not backward-compatible with DDR4 slots.
+
+**ECC Memory (Error-Correcting Code)** — RAM that detects and automatically corrects single-bit memory errors in real time. ECC is essential in servers, workstations, and any environment where data integrity is critical, and it requires a compatible motherboard and CPU.
+
+**DIMM (Dual Inline Memory Module)** — The standard full-sized RAM stick used in desktop motherboards. DIMMs have contacts on both sides of the module and come in various speeds and capacities.
+
+**SO-DIMM (Small Outline DIMM)** — A compact version of the DIMM form factor designed for laptops, mini PCs, and some small form factor desktops. SO-DIMMs are functionally equivalent to DIMMs but physically smaller.
+
+</Accordion>
+
+<Accordion title="Storage">
+
+**HDD (Hard Disk Drive)** — A traditional storage device that uses spinning magnetic platters and a moving read/write head to store and retrieve data. HDDs offer high capacity at a low cost per gigabyte but are slower and more fragile than SSDs.
+
+**SSD (Solid-State Drive)** — A storage device that uses flash memory chips instead of moving parts, resulting in dramatically faster read/write speeds, quieter operation, and greater durability than an HDD. SSDs are now the standard for primary system drives.
+
+**NVMe (Non-Volatile Memory Express)** — A high-speed storage protocol designed specifically for SSDs, communicating directly over PCIe lanes rather than the older SATA interface. NVMe drives can be several times faster than SATA SSDs for sequential reads and writes.
+
+**SATA (Serial ATA)** — An older interface standard used by both traditional HDDs and many budget SSDs. SATA tops out at around 600 MB/s, which is sufficient for everyday tasks but a bottleneck compared to NVMe.
+
+**M.2** — A compact form factor for storage drives (and other cards) that plugs directly into a slot on the motherboard, eliminating the need for cables. An M.2 slot can support either SATA or NVMe drives depending on the motherboard.
+
+**eMMC (Embedded MultiMediaCard)** — A type of flash storage soldered directly onto the motherboard, commonly found in budget laptops, tablets, and Chromebooks. eMMC is slower and not upgradeable compared to a removable SSD.
+
+</Accordion>
+
+<Accordion title="Graphics">
+
+**GPU (Graphics Processing Unit)** — A specialized processor designed to handle rendering images, video, and graphical data. GPUs excel at parallel processing, making them valuable not only for gaming and video editing but also for AI and scientific workloads.
+
+**VRAM (Video RAM)** — Dedicated high-speed memory on a GPU used to store textures, frame buffers, and other graphical data. Higher VRAM capacity lets you run higher resolutions, more complex scenes, and larger AI models without performance degradation.
+
+**Dedicated Graphics** — A discrete GPU with its own VRAM, installed separately from the CPU. Dedicated graphics cards deliver significantly higher performance for gaming, 3D rendering, and GPU-accelerated tasks.
+
+**Integrated Graphics** — A GPU built into the same chip as the CPU, sharing system RAM rather than using dedicated VRAM. Integrated graphics handle everyday tasks like video playback and light productivity well but struggle with demanding games or rendering workloads.
+
+**Ray Tracing** — A rendering technique that simulates how light physically bounces off surfaces to produce realistic reflections, shadows, and lighting. Ray tracing requires significant GPU horsepower and is supported on modern mid-range and high-end GPUs.
+
+</Accordion>
+
+<Accordion title="Motherboards & Connectivity">
+
+**Motherboard** — The main circuit board that connects and coordinates every component in your system — CPU, RAM, storage, GPU, and peripherals. Choosing the right motherboard determines which CPUs, memory types, and expansion cards your build can support.
+
+**Chipset** — A group of chips on the motherboard that manages communication between the CPU, RAM, storage, and peripheral devices. The chipset determines which features are available, such as overclocking support and the number of USB or PCIe lanes.
+
+**PCIe (Peripheral Component Interconnect Express)** — A high-speed expansion interface used to connect GPUs, NVMe SSDs, network cards, and other add-in cards to the motherboard. PCIe comes in generations (PCIe 4.0, 5.0) and slot widths (x1, x4, x16).
+
+**Form Factor (ATX / mATX / ITX)** — The standardized size and mounting layout of a motherboard. ATX is the full-size standard offering the most expansion slots; Micro-ATX (mATX) is mid-sized; Mini-ITX is the smallest, suited for compact builds with limited expansion.
+
+**USB Standards** — The Universal Serial Bus specification that defines speed and power delivery for peripheral connections. USB 2.0 offers up to 480 Mb/s; USB 3.2 reaches up to 20 Gb/s; USB4 (which shares the USB-C connector) can hit 40 Gb/s or higher, and also supports video output via DisplayPort or Thunderbolt tunneling.
+
+</Accordion>
+
+<Accordion title="Power & Cooling">
+
+**PSU (Power Supply Unit)** — The component that converts AC power from your wall outlet into the DC voltages your PC components require. Choosing a PSU with adequate wattage and a good efficiency rating protects your components and reduces energy waste.
+
+**Wattage** — The total power output a PSU can continuously deliver to your system. To size a PSU correctly, add up the power draw of your CPU, GPU, storage, and other components, then choose a unit with 20–30% headroom above that total.
+
+**80 PLUS Rating** — A certification indicating how efficiently a PSU converts AC power to DC power at various load levels. Ratings range from 80 PLUS Bronze to Titanium — higher-rated units waste less energy as heat and typically use better components.
+
+**Heatsink** — A passive cooling solution made of metal fins that draws heat away from a chip (CPU, GPU, or voltage regulator) and dissipates it into the surrounding air. Heatsinks are often paired with a fan to increase airflow over the fins.
+
+**Thermal Paste** — A thermally conductive compound applied between a CPU (or GPU) and its heatsink to fill microscopic air gaps and improve heat transfer. Replacing dried thermal paste can noticeably lower temperatures on older systems.
+
+**Liquid Cooling** — A cooling method that circulates water or coolant through a block mounted on the CPU (or GPU), transferring heat to a radiator where fans dissipate it. Liquid cooling handles higher TDP processors more effectively than air cooling and can reduce noise under load.
+
+</Accordion>
+
+</AccordionGroup>
+
+<Tip>
+Looking for specific hardware recommendations or benchmark comparisons? Visit the **STX Pro Hardware Picks** section for curated component guides across a range of budgets and use cases.
+</Tip>

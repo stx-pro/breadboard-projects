@@ -1,0 +1,78 @@
+---
+title: "Recommended Servers: Homelabs, SMBs, and Enterprise"
+sidebarTitle: "Servers"
+description: "Server hardware recommendations for homelab enthusiasts, small businesses, and enterprise environments — covering tower, rack, and blade form factors."
+---
+
+A server is any computer dedicated to providing services to other machines — hosting files, running databases, serving web applications, managing backups, or handling virtualization. Most people don't need one: a desktop or cloud service covers the majority of computing needs. But if you're building a homelab, running a small business with on-premises infrastructure, or managing applications at scale, dedicated server hardware pays for itself in reliability, control, and performance that general-purpose PCs aren't designed to sustain.
+
+## Homelab Servers
+
+Homelab servers are personal infrastructure — machines you own and operate at home for learning, self-hosting, or running services for your household. The bar for hardware is lower than in a business environment, and the priority is usually cost, noise, and power consumption over raw performance.
+
+**Good for:** Self-hosting web apps, learning Linux and networking, running Plex/Jellyfin media servers, home automation, personal cloud storage, experimenting with virtualization
+
+**Recommended approaches:**
+
+- **Mini PC with Intel N100 or AMD Ryzen** — Low power draw (10–20W), quiet, capable of running multiple lightweight containers or VMs. Great starting point. Brands like Beelink, Minisforum, and ASUS NUC are popular in homelab communities.
+- **Repurposed desktop** — An older Core i5/i7 tower with added RAM and storage makes a capable homelab server at near-zero cost.
+- **NAS device (Synology or QNAP)** — Purpose-built for file storage and backup. Synology's DSM software is polished and beginner-friendly. QNAP offers more flexibility for power users. Add drives to match your storage needs.
+
+## Small Business Servers
+
+Small business servers handle shared services that keep a team running: file shares, internal databases, email, virtualization hosts, or Active Directory. These machines need to run continuously and stay available — reliability features like ECC RAM and remote management become important here.
+
+**Good for:** File and print sharing, internal databases, email hosting, small virtualization clusters, point-of-sale systems, backup targets
+
+**Key specs to look for:**
+- **ECC RAM** — Error-Correcting Code memory detects and corrects single-bit memory errors silently. Essential for any machine storing data you can't afford to corrupt.
+- **RAID-capable storage controller** — Protect against single-drive failures without relying solely on software RAID
+- **Remote management (IPMI / iDRAC / iLO)** — Lets you access the server console, reboot it, and diagnose problems without being physically present
+- **Redundant power supply** — Eliminates a single point of failure for always-on workloads
+
+**Well-regarded product lines:**
+- **Dell PowerEdge T-series (T150, T350, T550)** — Tower form factor, iDRAC remote management, broad support lifecycle, easy to find used
+- **HPE ProLiant ML-series (ML110, ML350)** — Similar positioning to Dell; strong enterprise support ecosystem
+
+## Rack-Mounted Servers
+
+Rack servers are designed for data centers, colocation facilities, and server rooms where density matters. They mount in standard 19-inch racks and are measured in rack units (U): a 1U server is 1.75 inches tall, a 2U is 3.5 inches.
+
+**Good for:** Colocation deployments, growing businesses with a dedicated server room, high-density compute clusters, web hosting infrastructure
+
+**What distinguishes rack servers:**
+- **1U/2U chassis** — Optimized for density; 1U prioritizes space efficiency, 2U allows more drive bays and better cooling
+- **Dual-socket CPU support** — High-end rack servers support two CPUs, dramatically increasing core count for parallel workloads
+- **Hot-swap drives** — Replace failed drives without powering down the system
+- **Redundant fans and PSUs** — Hardware-level redundancy for continuous availability
+- **Management cards** — Dedicated out-of-band management (Dell iDRAC, HPE iLO, Supermicro IPMI) for remote console access, power control, and health monitoring
+
+Popular rack server lines include Dell PowerEdge R-series, HPE ProLiant DL-series, and Supermicro (popular in homelab and SMB rack deployments for cost-effectiveness).
+
+## Key Server Buying Considerations
+
+<Steps>
+  <Step title="ECC RAM">
+    Always use ECC memory in any server storing important data. Consumer non-ECC RAM is not appropriate for production workloads where data integrity matters.
+  </Step>
+  <Step title="IPMI / BMC for Remote Management">
+    Out-of-band management lets you control the server even when the OS is unresponsive. For any machine you can't reach physically 24/7, this is essential — not optional.
+  </Step>
+  <Step title="Redundant Power Supply">
+    A second PSU eliminates one of the most common single points of failure. Most 1U/2U rack servers and small business tower servers support redundant PSU configurations.
+  </Step>
+  <Step title="RAID Controller">
+    Decide between hardware RAID (dedicated controller card, better performance, battery-backed cache) and software RAID (ZFS, mdadm). Both protect against drive failure; hardware RAID adds cost but reduces CPU overhead.
+  </Step>
+  <Step title="Form Factor">
+    Tower servers suit small offices where rack infrastructure doesn't exist. Rack servers suit organized server rooms and colocation. Blade servers suit large enterprises needing maximum density in blade chassis.
+  </Step>
+</Steps>
+
+<Note>
+  For enterprise-scale storage attached to rack servers — including SAN, NAS, and object storage systems — see the [Enterprise Storage](/storage/enterprise) documentation.
+</Note>
+
+<Warning>
+  Servers generate significant heat and noise, draw more power than consumer hardware, and require physical security to prevent unauthorized access. Before deploying a server at home or in an office, plan for adequate ventilation or cooling, a UPS (uninterruptible power supply) for clean shutdowns during outages, and a locked or access-controlled space.
+</Warning>

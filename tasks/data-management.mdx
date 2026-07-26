@@ -1,0 +1,303 @@
+---
+title: "Data Management: Import, Export, Transform, and Back Up"
+sidebarTitle: "Data Management"
+description: "Practical data management tasks — importing and exporting files, working with spreadsheets and databases, data transformation, and backup strategies."
+---
+
+Data is the raw material of almost every computing task, and managing it well means knowing how to get data in, shape it for your needs, store it safely, and keep it clean over time. Whether you're wrangling CSV exports from a legacy system, querying a relational database, or setting up an automated backup routine, the practices in this guide apply across tools and platforms. Start with the format and workflow that matches your immediate need, then build toward the backup and hygiene practices that will protect your data long-term.
+
+<Tip>
+  Before running any bulk transformation, deletion, or import operation, always keep an unmodified copy of your original data. One misplaced script can silently corrupt thousands of records.
+</Tip>
+
+## Working with Common Data Formats
+
+Choosing the right format for your data makes it easier to share, process, and store. Here is a quick overview of the formats you will encounter most often.
+
+<Accordion title="Format comparison at a glance">
+  | Format | Best for | Human-readable | Notes |
+  |--------|----------|----------------|-------|
+  | CSV | Tabular data, spreadsheet export | Yes | No data types; everything is text |
+  | JSON | APIs, config files, nested data | Yes | Supports types; widely supported |
+  | XML | Enterprise systems, document markup | Partially | Verbose; still common in legacy systems |
+  | Excel (.xlsx) | Spreadsheets with formulas | No (binary) | Preserves formatting and formulas |
+  | Parquet | Large analytical datasets | No (binary) | Columnar; excellent for big data tools |
+  | SQLite (.db) | Embedded relational data | No (binary) | Full SQL; great for local apps |
+</Accordion>
+
+**When to convert between formats:**
+
+- Export from a **database → CSV** when sharing data with non-technical stakeholders or importing into Excel.
+- Convert **CSV → JSON** when feeding data into an API or a JavaScript/Python application.
+- Convert **JSON → CSV** when loading API responses into a spreadsheet for analysis.
+
+**JSON to CSV — conceptual example in Python:**
+
+```python
+import json
+import csv
+
+# Load JSON data
+with open("users.json", "r") as f:
+    users = json.load(f)
+
+# Determine column headers from the first record
+headers = list(users[0].keys())  # ['id', 'name', 'email', 'active']
+
+# Write to CSV
+with open("users.csv", "w", newline="") as f:
+    writer = csv.DictWriter(f, fieldnames=headers)
+    writer.writeheader()
+    writer.writerows(users)
+
+print(f"Exported {len(users)} rows to users.csv")
+```
+
+**Sample input (`users.json`):**
+
+```json
+[
+  { "id": 1, "name": "Alice", "email": "alice@example.com", "active": true },
+  { "id": 2, "name": "Bob",   "email": "bob@example.com",   "active": false }
+]
+```
+
+**Resulting output (`users.csv`):**
+
+```
+id,name,email,active
+1,Alice,alice@example.com,True
+2,Bob,bob@example.com,False
+```
+
+**Command-line conversion with `jq` (Linux/macOS):**
+
+```bash
+# Convert a JSON array to CSV (header + rows)
+jq -r '(.[0] | keys_unsorted) as $keys |
+        $keys, (.[] | [.[$keys[]]] | @csv)' users.json > users.csv
+```
+
+## Spreadsheets
+
+Spreadsheets remain the most accessible data analysis tool available. Both **Microsoft Excel** and **Google Sheets** support a powerful set of built-in functions.
+
+**Essential formulas to know:**
+
+```
+=SUM(B2:B100)                    Sum a range
+=AVERAGE(C2:C100)                Mean of a range
+=COUNTIF(D2:D100,"active")       Count cells matching a value
+=VLOOKUP(A2,Sheet2!A:C,2,FALSE)  Look up a value in another table
+=IF(E2>1000,"High","Low")        Conditional logic
+=TRIM(A2)                        Remove leading/trailing whitespace
+=LOWER(A2)                       Normalize text to lowercase
+=TEXT(A2,"YYYY-MM-DD")           Format a date
+```
+
+**Pivot tables** let you summarize large datasets without writing a single formula:
+
+1. Click anywhere inside your data range.
+2. **Excel:** Insert → PivotTable. **Sheets:** Insert → Pivot table.
+3. Drag a categorical field (e.g., "Region") to **Rows**.
+4. Drag a numeric field (e.g., "Revenue") to **Values** (set to Sum).
+5. Drag a date field to **Columns** to compare across time periods.
+
+**Data validation** prevents bad data from entering your sheet:
+
+- **Excel:** Data → Data Validation → Settings — choose a list, number range, or date constraint.
+- **Sheets:** Data → Data validation — create a rule and choose whether to reject invalid input or just warn.
+
+<Note>
+  Large Excel files (> 10 MB) with many formulas can become slow. If your dataset has more than ~100,000 rows, consider moving it into a database or using a tool like Python's pandas library instead.
+</Note>
+
+## Databases
+
+A database lets you store, query, and relate structured data at a scale and reliability level that spreadsheets cannot match.
+
+**Relational vs. NoSQL:**
+
+| | Relational (SQL) | NoSQL |
+|---|---|---|
+| Examples | PostgreSQL, MySQL, SQLite | MongoDB, Redis, DynamoDB |
+| Data model | Tables with rows and columns | Documents, key-value, graphs |
+| Schema | Fixed, defined up front | Flexible, schema-optional |
+| Best for | Financial data, CRMs, reporting | Content, session data, real-time |
+
+**Core SQL commands:**
+
+```sql
+-- Retrieve all active users
+SELECT * FROM users WHERE active = true;
+
+-- Retrieve specific columns with a sort
+SELECT name, email, created_at
+FROM users
+WHERE active = true
+ORDER BY created_at DESC
+LIMIT 20;
+
+-- Insert a new record
+INSERT INTO users (name, email) VALUES ('Alice', 'alice@example.com');
+
+-- Update a set of records
+UPDATE users
+SET status = 'inactive'
+WHERE last_login < '2023-01-01';
+
+-- Delete a single record by primary key
+DELETE FROM users WHERE id = 42;
+
+-- Join two tables
+SELECT orders.id, users.name, orders.total
+FROM orders
+JOIN users ON orders.user_id = users.id
+WHERE orders.total > 100;
+```
+
+**Connect and query from the command line:**
+
+```bash
+# PostgreSQL
+psql -h localhost -U myuser -d mydb
+
+# MySQL / MariaDB
+mysql -h localhost -u myuser -p mydb
+
+# SQLite (no server required)
+sqlite3 app.db
+```
+
+**Simple Python database query:**
+
+```python
+import sqlite3
+
+conn = sqlite3.connect("app.db")
+cursor = conn.cursor()
+
+cursor.execute("SELECT name, email FROM users WHERE active = 1")
+rows = cursor.fetchall()
+
+for name, email in rows:
+    print(f"{name} <{email}>")
+
+conn.close()
+```
+
+## Data Backup Best Practices
+
+Data loss is rarely dramatic — it is usually a deleted folder, a corrupted drive, or a ransomware attack that you never expected. A consistent backup strategy turns a catastrophe into an inconvenience.
+
+**The 3-2-1 rule:**
+
+- **3** copies of your data (1 primary + 2 backups)
+- **2** different storage media types (e.g., internal drive + external drive)
+- **1** copy stored off-site or in the cloud
+
+<CardGroup cols={2}>
+  <Card title="Automated Local Backups" icon="hard-drive">
+    Schedule backups to an external drive using built-in tools.
+
+    - **Windows:** Settings → System → Storage → Backup Options (File History)
+    - **macOS:** Use **Time Machine** with an external drive or a NAS
+    - **Linux:** Use `rsync` on a cron schedule:
+
+    ```bash
+    # Daily incremental rsync backup
+    0 3 * * * rsync -avz --delete \
+      /home/alice/ /mnt/backup/alice/
+    ```
+  </Card>
+
+  <Card title="Cloud Backup Options" icon="cloud">
+    Cloud backups protect against physical loss (fire, theft, drive failure).
+
+    | Service | Best for |
+    |---------|----------|
+    | Backblaze B2 | Cheap cold storage |
+    | AWS S3 / Glacier | Scalable, programmable |
+    | iCloud / OneDrive | Consumer file sync |
+    | Rclone | Syncs to 70+ cloud providers |
+
+    ```bash
+    # Sync a folder to an S3 bucket with rclone
+    rclone sync /home/alice/documents \
+      s3:my-backup-bucket/alice/documents
+    ```
+  </Card>
+</CardGroup>
+
+**Verify your backups.** A backup you have never restored is a backup you cannot trust. Schedule a monthly test restore of at least one file or directory to confirm your backups are intact and readable.
+
+<Tip>
+  For storage hardware recommendations and capacity planning, see the [Storage Overview](/storage/overview) guide.
+</Tip>
+
+## Data Cleanup and Deduplication
+
+Dirty data — duplicates, inconsistent formatting, missing values — leads to misleading analysis and broken workflows. Regular cleanup keeps your datasets trustworthy.
+
+**Finding and removing duplicates:**
+
+```python
+import pandas as pd
+
+df = pd.read_csv("customers.csv")
+
+# See how many duplicate rows exist
+print(f"Duplicate rows: {df.duplicated().sum()}")
+
+# Remove exact duplicates
+df_clean = df.drop_duplicates()
+
+# Remove duplicates based on specific columns (keep most recent)
+df_clean = df.drop_duplicates(subset=["email"], keep="last")
+
+df_clean.to_csv("customers_clean.csv", index=False)
+```
+
+**Standardizing formats:**
+
+```python
+# Normalize email addresses to lowercase
+df["email"] = df["email"].str.lower().str.strip()
+
+# Standardize phone numbers (remove spaces, dashes, parentheses)
+df["phone"] = df["phone"].str.replace(r"[\s\-\(\)]", "", regex=True)
+
+# Parse inconsistent date strings into a uniform format
+df["created_at"] = pd.to_datetime(df["created_at"], infer_datetime_format=True)
+df["created_at"] = df["created_at"].dt.strftime("%Y-%m-%d")
+
+# Fill missing values
+df["status"].fillna("unknown", inplace=True)
+```
+
+**SQL-based deduplication:**
+
+```sql
+-- Find duplicate emails in a users table
+SELECT email, COUNT(*) AS count
+FROM users
+GROUP BY email
+HAVING COUNT(*) > 1;
+
+-- Delete duplicates, keeping the row with the lowest id
+DELETE FROM users
+WHERE id NOT IN (
+  SELECT MIN(id)
+  FROM users
+  GROUP BY email
+);
+```
+
+**Data hygiene checklist:**
+
+- [ ] Remove or merge exact duplicate rows
+- [ ] Normalize text fields (trim whitespace, consistent case)
+- [ ] Validate email and phone number formats
+- [ ] Resolve conflicting values across data sources
+- [ ] Document null/missing value handling decisions
+- [ ] Re-run validation queries after every bulk import

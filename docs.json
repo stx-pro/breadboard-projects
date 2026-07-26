@@ -1,72 +1,83 @@
 {
   "$schema": "https://mintlify.com/docs.json",
-  "theme": "mint",
-  "name": "Mintlify Starter Kit",
+  "theme": "almond",
+  "name": "STX Pro",
   "colors": {
-    "primary": "#16A34A",
-    "light": "#07C983",
-    "dark": "#15803D"
+    "primary": "#ef7025",
+    "light": "#eec9bc",
+    "dark": "#4fa1ab"
   },
   "favicon": "/favicon.svg",
   "navigation": {
-    "pages": [
+    "tabs": [
       {
-        "group": "Getting Started",
-        "pages": [
-          "index",
-          "quickstart"
+        "tab": "Glossary",
+        "groups": [
+          {
+            "group": "Overview",
+            "pages": [
+              "introduction",
+              "how-to-use"
+            ]
+          },
+          {
+            "group": "Computing Concepts",
+            "pages": [
+              "glossary/hardware",
+              "glossary/software",
+              "glossary/networking",
+              "glossary/security",
+              "glossary/cloud-computing",
+              "glossary/data-storage",
+              "glossary/programming"
+            ]
+          },
+          {
+            "group": "Computing Tasks",
+            "pages": [
+              "tasks/file-management",
+              "tasks/system-administration",
+              "tasks/development",
+              "tasks/data-management",
+              "tasks/media-and-content"
+            ]
+          }
+        ]
+      },
+      {
+        "tab": "Products",
+        "groups": [
+          {
+            "group": "Recommended Systems",
+            "pages": [
+              "products/overview",
+              "products/desktops",
+              "products/laptops",
+              "products/servers",
+              "products/peripherals"
+            ]
+          },
+          {
+            "group": "Storage Tiers",
+            "pages": [
+              "storage/overview",
+              "storage/personal",
+              "storage/professional",
+              "storage/enterprise"
+            ]
+          }
         ]
       }
-    ],
-    "global": {
-      "anchors": [
-        {
-          "anchor": "Documentation",
-          "href": "https://mintlify.com/docs",
-          "icon": "book-open-cover"
-        },
-        {
-          "anchor": "Blog",
-          "href": "https://mintlify.com/blog",
-          "icon": "newspaper"
-        }
-      ]
-    }
-  },
-  "logo": {
-    "light": "/logo/light.svg",
-    "dark": "/logo/dark.svg"
-  },
-  "navbar": {
-    "links": [
-      {
-        "label": "Support",
-        "href": "mailto:hi@mintlify.com"
-      }
-    ],
-    "primary": {
-      "type": "button",
-      "label": "Dashboard",
-      "href": "https://app.mintlify.com"
-    }
-  },
-  "contextual": {
-    "options": [
-      "copy",
-      "view",
-      "chatgpt",
-      "claude",
-      "perplexity",
-      "mcp",
-      "cursor",
-      "vscode"
     ]
   },
-  "footer": {
-    "socials": {
-      "x": "https://x.com/mintlify",
-      "github": "https://github.com/mintlify",
-      "linkedin": "https://linkedin.com/company/mintlify"
+  "navbar": {
+    "primary": {
+      "type": "button",
+      "label": "Get Started",
+      "href": "/introduction"
     }
+  },
+  "footer": {
+    "socials": {}
   }
 }

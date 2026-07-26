@@ -1,0 +1,147 @@
+---
+title: "Cloud Computing Glossary: IaaS, SaaS, PaaS Explained"
+sidebarTitle: "Cloud Computing"
+description: "Essential cloud computing definitions — IaaS, PaaS, SaaS, serverless, containers, Kubernetes, regions, availability zones, and major cloud providers."
+---
+
+Cloud computing lets you rent computing power, storage, and software over the internet instead of owning and maintaining physical hardware yourself. Whether you're launching your first app or managing enterprise infrastructure, understanding cloud terminology helps you make smarter architectural decisions, control costs, and communicate clearly with your team. This glossary covers the most important cloud concepts you'll encounter — from service models and deployment strategies to containers, billing, and everything in between.
+
+<Note>
+  For networking-related cloud terms — such as VPCs, subnets, load balancers, and DNS — see the [Networking Glossary](/glossary/networking).
+</Note>
+
+## Service Models
+
+<AccordionGroup>
+  <Accordion title="IaaS — Infrastructure as a Service">
+    IaaS gives you virtualized computing resources — servers, storage, and networking — over the internet. You manage the operating system and everything above it, while the provider handles the physical hardware. AWS EC2, Google Compute Engine, and Azure Virtual Machines are classic IaaS examples.
+  </Accordion>
+
+  <Accordion title="PaaS — Platform as a Service">
+    PaaS provides a managed environment where you deploy and run applications without worrying about the underlying infrastructure. The provider handles the OS, runtime, and middleware, so you focus purely on writing code. Heroku, Google App Engine, and Azure App Service are well-known PaaS offerings.
+  </Accordion>
+
+  <Accordion title="SaaS — Software as a Service">
+    SaaS delivers fully built applications over the internet on a subscription basis. You simply sign in and use the software — no installation, no server management required. Gmail, Salesforce, and Dropbox are everyday SaaS products.
+  </Accordion>
+
+  <Accordion title="FaaS — Function as a Service (Serverless)">
+    FaaS lets you run individual functions in response to events without provisioning or managing servers. You upload your code, define a trigger, and the cloud provider handles everything else — scaling included. AWS Lambda, Google Cloud Functions, and Azure Functions are the most popular FaaS platforms.
+  </Accordion>
+
+  <Accordion title="BaaS — Backend as a Service">
+    BaaS gives frontend and mobile developers a ready-made backend — covering authentication, databases, push notifications, and storage — through APIs and SDKs. It dramatically reduces the amount of server-side code you need to write. Firebase and Supabase are widely used BaaS platforms.
+  </Accordion>
+</AccordionGroup>
+
+## Deployment Models
+
+<AccordionGroup>
+  <Accordion title="Public Cloud">
+    A public cloud is infrastructure owned and operated by a third-party provider and shared across many customers. You access resources on demand over the internet and pay only for what you use. AWS, Microsoft Azure, and Google Cloud Platform are the dominant public cloud providers.
+  </Accordion>
+
+  <Accordion title="Private Cloud">
+    A private cloud is dedicated infrastructure — either on-premises or hosted by a provider — used exclusively by one organization. It offers greater control, customization, and security, but requires more investment to set up and maintain. Regulated industries like banking and healthcare often use private clouds to meet compliance requirements.
+  </Accordion>
+
+  <Accordion title="Hybrid Cloud">
+    A hybrid cloud combines a private cloud (or on-premises data center) with one or more public clouds, connected through secure networking. This model lets you keep sensitive workloads on private infrastructure while bursting into the public cloud during peak demand. It's a popular choice when you need flexibility without sacrificing control over critical data.
+  </Accordion>
+
+  <Accordion title="Multi-Cloud">
+    A multi-cloud strategy uses services from two or more cloud providers — for example, running compute on AWS while using Google Cloud's machine learning tools. It helps you avoid vendor lock-in, improve resilience, and choose best-in-class services for each workload. Managing a multi-cloud environment does add operational complexity, so tooling and governance matter.
+  </Accordion>
+
+  <Accordion title="On-Premises (On-Prem)">
+    On-premises means hardware and software physically located in your own data center or office, managed entirely by your team. You bear the full cost of purchasing, powering, cooling, and maintaining the equipment. Many organizations gradually migrate on-prem workloads to the cloud to reduce overhead while keeping some systems local for compliance or latency reasons.
+  </Accordion>
+</AccordionGroup>
+
+## Core Infrastructure
+
+<AccordionGroup>
+  <Accordion title="Virtual Machine (VM)">
+    A virtual machine is a software-based emulation of a physical computer, running its own operating system and applications on shared hardware. A single physical server can host many VMs simultaneously, each isolated from the others. VMs are the foundation of IaaS and are commonly used to run workloads that need a full OS environment.
+  </Accordion>
+
+  <Accordion title="Region">
+    A region is a geographic area where a cloud provider operates one or more data centers. Deploying your resources in a region close to your users reduces latency and keeps data within specific legal jurisdictions. Most major providers — AWS, Azure, GCP — offer dozens of regions worldwide, with more added regularly.
+  </Accordion>
+
+  <Accordion title="Availability Zone (AZ)">
+    An availability zone is an isolated data center (or cluster of data centers) within a region, with independent power, cooling, and networking. Distributing your application across multiple AZs protects it from a single facility failure. High-availability architectures always span at least two AZs.
+  </Accordion>
+
+  <Accordion title="Edge Computing">
+    Edge computing moves processing closer to where data is generated — on devices, local servers, or nearby edge nodes — rather than routing everything to a central cloud data center. This reduces latency and bandwidth costs, and is critical for real-time applications like autonomous vehicles and IoT sensors. Cloud providers offer edge services such as AWS Wavelength and Azure Edge Zones.
+  </Accordion>
+
+  <Accordion title="Content Delivery Network (CDN)">
+    A CDN is a globally distributed network of servers that caches and delivers content — images, videos, scripts — from a location close to the end user. This dramatically improves load times and reduces the load on your origin server. Cloudflare, AWS CloudFront, and Fastly are popular CDN providers.
+  </Accordion>
+</AccordionGroup>
+
+## Containers & Orchestration
+
+<AccordionGroup>
+  <Accordion title="Container">
+    A container packages your application code together with its dependencies, libraries, and configuration into a single lightweight, portable unit. Containers share the host OS kernel rather than running a full OS, making them faster and more resource-efficient than VMs. They ensure your app behaves the same way in development, testing, and production.
+  </Accordion>
+
+  <Accordion title="Docker">
+    Docker is the most widely used platform for building, shipping, and running containers. It provides a simple CLI and daemon that manages container lifecycles on your machine or server. When someone says "containerize your app," they usually mean packaging it with Docker.
+  </Accordion>
+
+  <Accordion title="Image">
+    A container image is a read-only template that defines everything needed to run a container — the OS base layer, application code, runtime, and configuration. You build an image from a `Dockerfile` and then run one or many containers from that image. Images are versioned with tags so you can roll back to a previous state.
+  </Accordion>
+
+  <Accordion title="Registry">
+    A registry is a storage and distribution system for container images. You push images to a registry after building them and pull them onto any machine that needs to run the container. Docker Hub is the default public registry; cloud providers offer private options like Amazon ECR, Google Artifact Registry, and Azure Container Registry.
+  </Accordion>
+
+  <Accordion title="Kubernetes (K8s)">
+    Kubernetes is an open-source system for automating the deployment, scaling, and management of containerized applications. It groups containers into pods and distributes them across a cluster of nodes, handling health checks, restarts, and rolling updates automatically. Kubernetes has become the industry standard for running containers at scale.
+  </Accordion>
+
+  <Accordion title="Pod">
+    A pod is the smallest deployable unit in Kubernetes — a group of one or more containers that share network and storage resources and are always scheduled together on the same node. Most pods contain a single container, but multi-container pods are used when tightly coupled processes need to run side by side.
+  </Accordion>
+
+  <Accordion title="Cluster">
+    A Kubernetes cluster is the set of machines (nodes) that run your containerized workloads. It consists of a control plane — which manages scheduling and state — and worker nodes that actually run your pods. Cloud providers offer managed Kubernetes clusters (EKS, GKE, AKS) so you don't have to operate the control plane yourself.
+  </Accordion>
+
+  <Accordion title="Namespace">
+    A namespace in Kubernetes is a logical partition within a cluster used to separate resources between teams, projects, or environments. Resources in one namespace are isolated from those in another, making it easy to apply different access controls and resource quotas per team. A common pattern is to create separate namespaces for `dev`, `staging`, and `production`.
+  </Accordion>
+</AccordionGroup>
+
+## Economics & Billing
+
+<AccordionGroup>
+  <Accordion title="Pay-as-you-go">
+    Pay-as-you-go (or on-demand) pricing means you pay only for the compute, storage, and services you actually use, billed by the hour, minute, or second. There are no upfront commitments, making it easy to get started and scale without financial risk. This model is ideal for unpredictable or bursty workloads.
+  </Accordion>
+
+  <Accordion title="Reserved Instance">
+    A reserved instance is a billing discount you receive by committing to use a specific type and size of resource for a 1- or 3-year term. In exchange for the commitment, you save significantly — often 30–70% — compared to on-demand pricing. Reserved instances are best suited for steady, predictable workloads with known resource requirements.
+  </Accordion>
+
+  <Accordion title="Spot Instance">
+    A spot instance lets you bid for unused cloud capacity at steep discounts — sometimes up to 90% off on-demand pricing. The trade-off is that the provider can reclaim the instance with little notice when capacity is needed elsewhere. Spot instances work well for fault-tolerant, stateless, or batch workloads that can checkpoint and restart.
+  </Accordion>
+
+  <Accordion title="CapEx vs. OpEx">
+    Capital Expenditure (CapEx) refers to upfront investment in physical assets like servers and data center equipment — a traditional on-premises model. Operational Expenditure (OpEx) covers ongoing costs like cloud subscriptions, which are paid as you consume resources. One of cloud computing's biggest business advantages is shifting spending from CapEx to OpEx, improving cash flow and financial flexibility.
+  </Accordion>
+
+  <Accordion title="Cloud Cost Optimization">
+    Cloud cost optimization is the practice of reducing cloud spending without sacrificing performance or reliability. Common techniques include right-sizing over-provisioned resources, using reserved or spot instances, deleting idle resources, and setting budget alerts. Continuous monitoring with tools like AWS Cost Explorer, Google Cloud Cost Management, or third-party platforms is essential for keeping costs under control.
+  </Accordion>
+</AccordionGroup>
+
+<Tip>
+  Looking for cloud storage recommendations? Visit the [Storage Tiers overview](/storage/overview) for curated picks across object storage, block storage, and managed database services.
+</Tip>
