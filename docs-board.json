@@ -1,0 +1,29 @@
+{
+  "$schema": "https://mintlify.com/docs.json",
+  "name": "STX Pro Breadboard",
+  "navigation": [
+    {
+      "group": "Free Throws (Utilities)",
+      "pages": [
+        "free-throws/overview",
+        "free-throws/clip-quebe",
+        "free-throws/video-script-converter",
+        "free-throws/vhs-player"
+      ]
+    },
+    {
+      "group": "Products & Servers",
+      "pages": [
+        "products/servers",
+        "products/storage"
+      ]
+    },
+    {
+      "group": "Core Systems",
+      "pages": [
+        "products/servers",
+        "storage/data-storage"
+      ]
+    }
+  ]
+}
